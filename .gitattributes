@@ -1,0 +1,3 @@
+# The grill-me skill is an exact copy of someone else's files. "-text" tells git
+# never to convert line endings here, so it stays byte-identical on Windows too.
+.github/skills/grill-me/** -text

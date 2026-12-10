@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From manual tester to AI-assisted test automator</title>
+<!--
+  One file, no build step, works offline.
+  Each slide holds both languages: <div data-lang="en"> and <div data-lang="nl">.
+  Code that is the same in both goes in <div class="shared">.
+  Keys: arrows, space, PageUp/PageDown, Home/End. Language: flags, or ?lang=en|nl.
+-->
+<style>
+  /* Dark console look: near-black surfaces, hairline borders, chips, mono for code. */
+  :root {
+    --bg: #111216; --surface: #16171c; --chip: #23252c; --line: #2a2c33; --line-strong: #3a3d45;
+    --text: #e6e7ea; --strong: #ffffff; --muted: #9b9ea8;
+    --red: #f26d6d; --red-bg: #3a1d20; --green: #6fcf8b; --green-bg: #1c3324; --yellow: #e6b84f;
+    --sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: min(2.1vw, 3.5vh); }
+  body {
+    background: var(--bg); color: var(--text); height: 100vh; overflow: hidden;
+    font-family: var(--sans); line-height: 1.45; -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    display: none; position: absolute; inset: 0; overflow: auto;
+    padding: 3.4rem 3.2rem 2.8rem; flex-direction: column; justify-content: center;
+  }
+  .slide.active { display: flex; }
+  html[lang="en"] [data-lang="nl"], html[lang="nl"] [data-lang="en"] { display: none; }
+
+  h1 { font-size: 2.3rem; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; color: var(--strong); margin-bottom: 1rem; }
+  h2 { font-size: 1.6rem; font-weight: 500; line-height: 1.2; letter-spacing: -.005em; color: var(--strong); margin-bottom: .9rem; }
+  /* Kicker = tag chip, like "amd64" / "control plane". */
+  .kicker {
+    display: inline-block; align-self: flex-start; background: var(--chip); color: var(--muted);
+    font-size: .72rem; font-weight: 400; padding: .18rem .55rem; border-radius: .3rem; margin-bottom: .7rem;
+  }
+  p { margin-bottom: .6rem; }
+  ul, ol { margin: 0 0 .6rem 1.2rem; }
+  li { margin-bottom: .35rem; padding-left: .2rem; }
+  ul li::marker { color: var(--red); content: "●  "; font-size: .7em; }
+  ol li::marker { color: var(--muted); font-family: var(--mono); }
+  strong { color: var(--strong); font-weight: 600; }
+  .muted { color: var(--muted); }
+
+  /* Inline code = version chip. */
+  code {
+    font-family: var(--mono); background: var(--chip); color: var(--text);
+    border-radius: .3rem; padding: .05rem .35rem; font-size: .88em; letter-spacing: .02em;
+  }
+  /* Code blocks = bordered panel. */
+  pre {
+    background: var(--surface); border: 1px solid var(--line); border-radius: .45rem;
+    padding: .7rem 1rem; margin-top: .5rem; font-size: .8rem; line-height: 1.45; white-space: pre-wrap;
+  }
+  pre code { background: none; padding: 0; font-size: 1em; letter-spacing: 0; }
+
+  /* Tables = the CVE list: uppercase muted headers, hairline row separators. */
+  table { border-collapse: collapse; width: 100%; font-size: .8rem; }
+  th {
+    text-align: left; color: var(--muted); font-weight: 400; text-transform: uppercase;
+    letter-spacing: .04em; font-size: .72em; padding: .35rem 1rem .45rem 0; border-bottom: 1px solid var(--line);
+  }
+  td { text-align: left; padding: .42rem 1rem .42rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { color: var(--strong); }
+  .agenda { font-size: .72rem; }
+  .agenda td, .agenda th { padding-top: .16rem; padding-bottom: .16rem; }
+  .agenda td:first-child { white-space: nowrap; color: var(--muted); font-family: var(--mono); font-size: .92em; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  /* Exercise-card pointer = the green "Fixed by this upgrade" line. */
+  .card {
+    display: flex; align-items: center; gap: .5rem; align-self: flex-start;
+    margin-top: .8rem; font-size: .8rem; color: var(--green);
+  }
+  .card::before {
+    content: "✓"; display: inline-grid; place-items: center; flex: none;
+    width: 1.05rem; height: 1.05rem; border: 1.5px solid var(--green); border-radius: 50%; font-size: .62rem;
+  }
+  .card code { background: var(--green-bg); color: var(--green); }
+
+  /* Language switch = bordered buttons like "View report" / "Details". */
+  nav.lang {
+    position: fixed; top: .8rem; right: .9rem; display: flex; gap: .3rem; z-index: 2;
+    background: var(--surface); border: 1px solid var(--line); border-radius: .45rem; padding: .22rem;
+  }
+  nav.lang button {
+    background: none; border: 1px solid transparent; border-radius: .3rem; padding: .25rem; cursor: pointer;
+    opacity: .4; line-height: 0; transition: opacity .15s, background .15s;
+  }
+  nav.lang button:hover { opacity: .75; }
+  nav.lang button[aria-pressed="true"] { opacity: 1; background: var(--chip); border-color: var(--line-strong); }
+  nav.lang button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  nav.lang svg { width: 36px; height: 24px; border-radius: 2px; display: block; }
+
+  /* Slide counter = count chip. */
+  #counter {
+    position: fixed; right: .9rem; bottom: .7rem; color: var(--muted); font-family: var(--mono); font-size: .7rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: .3rem; padding: .15rem .5rem;
+  }
+</style>
+</head>
+<body>
+
+<nav class="lang" aria-label="Language / Taal">
+  <button type="button" data-set-lang="en" aria-label="English" title="English">
+    <svg viewBox="0 0 60 40" aria-hidden="true">
+      <rect width="60" height="40" fill="#012169"/>
+      <path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/>
+      <path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/>
+      <path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/>
+      <path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/>
+    </svg>
+  </button>
+  <button type="button" data-set-lang="nl" aria-label="Nederlands" title="Nederlands">
+    <svg viewBox="0 0 60 40" aria-hidden="true">
+      <rect width="60" height="40" fill="#fff"/>
+      <rect width="60" height="13.34" fill="#AE1C28"/>
+      <rect y="26.66" width="60" height="13.34" fill="#21468B"/>
+    </svg>
+  </button>
+</nav>
+
+<main>
+
+<!-- 1. Title -->
+<section class="slide">
+  <div data-lang="en">
+    <h1>From manual tester to AI-assisted test automator</h1>
+    <p>One day, hands-on. You build a todo app with an API, test it, and let Copilot use it.</p>
+    <p class="muted">All of it by prompting, on your own laptop.</p>
+  </div>
+  <div data-lang="nl">
+    <h1>Van handmatige tester naar testautomatiseerder met AI</h1>
+    <p>Eén dag lang zelf aan de slag. Je bouwt een todo-app met een API, test die en laat Copilot ermee werken.</p>
+    <p class="muted">Alles door te prompten, op je eigen laptop.</p>
+  </div>
+</section>
+
+<!-- 2. Theme -->
+<section class="slide">
+  <div data-lang="en">
+    <h2>AI output is a system under test</h2>
+    <p>You already have the most important AI skill: <strong>distrust</strong>.</p>
+    <ul>
+      <li>A <strong>brief</strong> is a test plan for the agent</li>
+      <li>A <strong>skill</strong> is a reusable test procedure</li>
+      <li>A <strong>spec</strong> is your set of acceptance criteria</li>
+      <li>A <strong>loop</strong> is "run the tests until they're green"</li>
+      <li>The <strong>checker agent</strong> is a tester</li>
+      <li><strong>MCP</strong> is an interface you can test</li>
+    </ul>
+  </div>
+  <div data-lang="nl">
+    <h2>AI-output is een systeem dat je test</h2>
+    <p>De belangrijkste AI-vaardigheid heb je al: <strong>wantrouwen</strong>.</p>
+    <ul>
+      <li>Een <strong>briefing</strong> is een testplan voor de agent</li>
+      <li>Een <strong>skill</strong> is een herbruikbare testprocedure</li>
+      <li>Een <strong>spec</strong> is je lijst met acceptatiecriteria</li>
+      <li>Een <strong>loop</strong> is "draai de tests tot ze groen zijn"</li>
+      <li>De <strong>checker-agent</strong> is een tester</li>
+      <li><strong>MCP</strong> is een interface die je kunt testen</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. Agenda -->
+<section class="slide">
+  <div data-lang="en">
+    <h2>Today</h2>
+    <table class="agenda">
+      <tr><th>Time</th><th>Block</th></tr>
+      <tr><td>09:00–09:30</td><td>Introduction</td></tr>
+      <tr><td>09:30–10:00</td><td>0. Tooling: where does your agent live?</td></tr>
+      <tr><td>10:00–10:40</td><td>1. From prompt to brief to skill</td></tr>
+      <tr><td>10:40–11:10</td><td>2. Get grilled: <code>/grill-me</code></td></tr>
+      <tr><td>11:10–11:25</td><td>Break</td></tr>
+      <tr><td>11:25–12:35</td><td>3. Spec-first with GitHub Spec Kit</td></tr>
+      <tr><td>12:35–13:15</td><td>Lunch</td></tr>
+      <tr><td>13:15–14:10</td><td>4. Build and test the API</td></tr>
+      <tr><td>14:10–14:50</td><td>5. Loops from the command line</td></tr>
+      <tr><td>14:50–15:05</td><td>Break</td></tr>
+      <tr><td>15:05–16:05</td><td>6. MCP: let AI use your app</td></tr>
+      <tr><td>16:05–16:30</td><td>7. The AI factory and agents that keep working</td></tr>
+      <tr><td>16:30–16:45</td><td>Wrap-up</td></tr>
+    </table>
+  </div>
+  <div data-lang="nl">
+    <h2>Vandaag</h2>
+    <table class="agenda">
+      <tr><th>Tijd</th><th>Blok</th></tr>
+      <tr><td>09:00–09:30</td><td>Introductie</td></tr>
+      <tr><td>09:30–10:00</td><td>0. Tooling: waar woont je agent?</td></tr>
+      <tr><td>10:00–10:40</td><td>1. Van prompt naar briefing naar skill</td></tr>
+      <tr><td>10:40–11:10</td><td>2. Laat je doorzagen: <code>/grill-me</code></td></tr>
+      <tr><td>11:10–11:25</td><td>Pauze</td></tr>
+      <tr><td>11:25–12:35</td><td>3. Eerst de spec, met GitHub Spec Kit</td></tr>
+      <tr><td>12:35–13:15</td><td>Lunch</td></tr>
+      <tr><td>13:15–14:10</td><td>4. De API bouwen en testen</td></tr>
+      <tr><td>14:10–14:50</td><td>5. Loops vanaf de command line</td></tr>
+      <tr><td>14:50–15:05</td><td>Pauze</td></tr>
+      <tr><td>15:05–16:05</td><td>6. MCP: laat AI je app gebruiken</td></tr>
+      <tr><td>16:05–16:30</td><td>7. De AI-fabriek en agents die doorwerken</td></tr>
+      <tr><td>16:30–16:45</td><td>Afsluiting</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 4. How today works -->
+<section class="slide">
+  <div data-lang="en">
+    <h2>You prompt, Copilot builds</h2>
+    <p>There's no starter code. The <strong>prompts are the code</strong> of this training.</p>
+    <ul>
+      <li>Every block has an exercise card in <code>docs/</code></li>
+      <li>Copy the prompt, type it into Copilot, then <strong>check</strong> what came back</li>
+      <li>Stuck? Each card from block 3 on has a way to catch up</li>
+    </ul>
+  </div>
+  <div data-lang="nl">
+    <h2>Jij prompt, Copilot bouwt</h2>
+    <p>Er is geen startcode. De <strong>prompts zijn de code</strong> van deze training.</p>
+    <ul>
+      <li>Bij elk blok hoort een opdrachtkaart in <code>docs/</code></li>
+      <li>Kopieer de prompt, geef hem aan Copilot en <strong>controleer</strong> wat je terugkrijgt</li>
+      <li>Vastgelopen? Vanaf blok 3 staat op elke kaart hoe je weer aanhaakt</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. Block 0: two ways -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 0 · 09:30–10:00</div>
+    <h2>Where does your agent live?</h2>
+    <table>
+      <tr><th></th><th>Copilot Chat in VS Code</th><th>Copilot CLI</th></tr>
+      <tr><td>Where</td><td>Side panel in your editor</td><td>A terminal</td></tr>
+      <tr><td>Strong at</td><td>Seeing and approving each change</td><td>Scripts, loops, several sessions at once</td></tr>
+      <tr><td>Start here if</td><td>you're new to agents</td><td>you want to automate</td></tr>
+    </table>
+    <p class="card">There isn't one right setup. Card: <code>docs/00-tooling.md</code></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 0 · 09:30–10:00</div>
+    <h2>Waar woont je agent?</h2>
+    <table>
+      <tr><th></th><th>Copilot Chat in VS Code</th><th>Copilot CLI</th></tr>
+      <tr><td>Waar</td><td>Zijpaneel in je editor</td><td>Een terminal</td></tr>
+      <tr><td>Sterk in</td><td>Elke wijziging zien en goedkeuren</td><td>Scripts, loops, meerdere sessies tegelijk</td></tr>
+      <tr><td>Begin hier als</td><td>agents nieuw voor je zijn</td><td>je wilt automatiseren</td></tr>
+    </table>
+    <p class="card">Er is niet één juiste opstelling. Kaart: <code>docs/00-tooling.md</code></p>
+  </div>
+</section>
+
+<!-- 6. Block 0: layout -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 0</div>
+    <h2>Talk on the left, watch on the right</h2>
+    <p>The diff is your test oracle. <strong>Never accept what you haven't seen in the diff.</strong></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 0</div>
+    <h2>Links praten, rechts meekijken</h2>
+    <p>De diff is je testorakel. <strong>Keur nooit iets goed dat je niet in de diff hebt gezien.</strong></p>
+  </div>
+  <div class="shared">
+<pre><code>┌──────────────────────────────┬──────────────────┐
+│                              │  lazygit         │
+│   copilot                    │  (git diff)      │
+│                              ├──────────────────┤
+│                              │  yazi            │
+│                              │  (files)         │
+└──────────────────────────────┴──────────────────┘
+Alt+Shift+=    Alt+Shift+-    Alt+←↑↓→</code></pre>
+  </div>
+</section>
+
+<!-- 7. Block 1: brief -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 1 · 10:00–10:40</div>
+    <h2>From a one-liner to a brief</h2>
+    <ul>
+      <li><strong>Goal</strong>: what you want, and why</li>
+      <li><strong>Context</strong>: what the agent needs to know</li>
+      <li><strong>Done looks like</strong>: something you can answer yes or no to</li>
+      <li><strong>Avoid</strong>: what it must leave alone</li>
+      <li><strong>Check your work</strong>: what it verifies before it says "done"</li>
+    </ul>
+    <p class="card">Template: <code>docs/templates/brief.md</code></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 1 · 10:00–10:40</div>
+    <h2>Van één zinnetje naar een briefing</h2>
+    <ul>
+      <li><strong>Goal</strong>: wat je wilt, en waarom</li>
+      <li><strong>Context</strong>: wat de agent moet weten</li>
+      <li><strong>Done looks like</strong>: iets waar je ja of nee op kunt zeggen</li>
+      <li><strong>Avoid</strong>: waar hij van af moet blijven</li>
+      <li><strong>Check your work</strong>: wat hij nagaat voordat hij "klaar" zegt</li>
+    </ul>
+    <p class="card">Sjabloon: <code>docs/templates/brief.md</code></p>
+  </div>
+</section>
+
+<!-- 8. Block 1: AGENTS.md and skills -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 1</div>
+    <h2>Teach it once</h2>
+    <ul>
+      <li><code>AGENTS.md</code>: the rules the agent reads for this project</li>
+      <li>A <strong>skill</strong>: one page, one job, that you call with <code>/name</code></li>
+      <li>Test a skill in a <strong>new</strong> chat. Need to explain more? It isn't finished</li>
+    </ul>
+    <p class="card">Card: <code>docs/01-brief-skill.md</code></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 1</div>
+    <h2>Eén keer uitleggen</h2>
+    <ul>
+      <li><code>AGENTS.md</code>: de regels die de agent voor dit project leest</li>
+      <li>Een <strong>skill</strong>: één pagina, één taak, die je aanroept met <code>/name</code></li>
+      <li>Test een skill in een <strong>nieuwe</strong> chat. Moet je nog iets uitleggen? Dan is hij niet af</li>
+    </ul>
+    <p class="card">Kaart: <code>docs/01-brief-skill.md</code></p>
+  </div>
+  <div class="shared">
+<pre><code>.github/skills/api-test-case/SKILL.md
+---
+name: api-test-case
+description: ...
+---</code></pre>
+  </div>
+</section>
+
+<!-- 9. Block 2: grill-me -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 2 · 10:40–11:10</div>
+    <h2>Get grilled before you build</h2>
+    <p>The agent interviews you about your idea, <strong>one question at a time</strong>.</p>
+    <p>It's exploratory testing of an idea: every question is a bug you might otherwise find in production.</p>
+    <p class="card">Card: <code>docs/02-grill-me.md</code></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 2 · 10:40–11:10</div>
+    <h2>Laat je doorzagen voordat je bouwt</h2>
+    <p>De agent interviewt je over je idee, <strong>één vraag tegelijk</strong>.</p>
+    <p>Het is exploratory testing van een idee: elke vraag is een bug die je anders misschien pas in productie vindt.</p>
+    <p class="card">Kaart: <code>docs/02-grill-me.md</code></p>
+  </div>
+  <div class="shared">
+<pre><code>/grill-me I want to build a todo app with an API</code></pre>
+  </div>
+</section>
+
+<!-- 10. Block 3: why -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 3 · 11:25–12:35</div>
+    <h2>Spec first</h2>
+    <p>"Just build me something" can't be tested: nobody wrote down what <strong>right</strong> means.</p>
+    <p>Review the spec as your test basis:</p>
+    <ul>
+      <li>Can every requirement pass or fail?</li>
+      <li>Where are the boundary values?</li>
+      <li>What did the agent add that you never asked for?</li>
+    </ul>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 3 · 11:25–12:35</div>
+    <h2>Eerst de spec</h2>
+    <p>"Bouw maar iets" is niet te testen: niemand heeft opgeschreven wat <strong>goed</strong> is.</p>
+    <p>Beoordeel de spec als je testbasis:</p>
+    <ul>
+      <li>Kan elke eis slagen of falen?</li>
+      <li>Waar zitten de grenswaarden?</li>
+      <li>Wat heeft de agent erbij verzonnen?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11. Block 3: flow -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 3</div>
+    <h2>Five steps, and you review each one</h2>
+    <p>The constitution has <strong>two gaps</strong> for you to fill. Clarify is where testers shine.</p>
+    <p class="card">Card: <code>docs/03-spec-kit.md</code></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 3</div>
+    <h2>Vijf stappen, en jij controleert elke stap</h2>
+    <p>In de constitution zitten <strong>twee gaten</strong> die jij invult. Bij clarify blinken testers uit.</p>
+    <p class="card">Kaart: <code>docs/03-spec-kit.md</code></p>
+  </div>
+  <div class="shared">
+<pre><code>/speckit-constitution
+/speckit-specify
+/speckit-clarify
+/speckit-plan
+/speckit-tasks</code></pre>
+  </div>
+</section>
+
+<!-- 12. Block 4: build -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 4 · 13:15–14:10</div>
+    <h2>The agent writes, you steer and verify</h2>
+    <ul>
+      <li>Tests before the code, or at least together with it</li>
+      <li>Read each command before you approve it</li>
+      <li>Keep the diff in view</li>
+    </ul>
+    <p class="card">Card: <code>docs/04-build-api.md</code></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 4 · 13:15–14:10</div>
+    <h2>De agent schrijft, jij stuurt en controleert</h2>
+    <ul>
+      <li>Eerst de tests, of in elk geval tegelijk met de code</li>
+      <li>Lees elk commando voordat je het goedkeurt</li>
+      <li>Houd de diff in beeld</li>
+    </ul>
+    <p class="card">Kaart: <code>docs/04-build-api.md</code></p>
+  </div>
+  <div class="shared">
+<pre><code>/speckit-implement Write the tests before or together with the code. When you're done, run
+"npm test" and show me the result. Don't start the server in this session.</code></pre>
+  </div>
+</section>
+
+<!-- 13. Block 4: plant a bug -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 4</div>
+    <h2>Green isn't proof. Plant a bug</h2>
+    <ol>
+      <li>Commit your working code</li>
+      <li>Break something in <code>src/</code> by hand</li>
+      <li>Run the tests. Does one fail?</li>
+      <li>No? You found a hole in your tests</li>
+    </ol>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 4</div>
+    <h2>Groen is geen bewijs. Stop er een bug in</h2>
+    <ol>
+      <li>Commit je werkende code</li>
+      <li>Maak met de hand iets stuk in <code>src/</code></li>
+      <li>Draai de tests. Faalt er een?</li>
+      <li>Nee? Dan heb je een gat in je tests gevonden</li>
+    </ol>
+  </div>
+  <div class="shared">
+<pre><code>npm test
+git restore src</code></pre>
+  </div>
+</section>
+
+<!-- 14. Block 5: loop -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 5 · 14:10–14:50</div>
+    <h2>Loop until the tests are green</h2>
+    <p>You write a failing test and commit it. Then the loop runs:</p>
+    <ol>
+      <li>Run the tests. Green? <strong>Stop</strong></li>
+      <li>Red? Ask the agent to fix <strong>one</strong> cause</li>
+      <li>Again, at most 5 times</li>
+    </ol>
+    <p>A loop is only as good as its stop condition.</p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 5 · 14:10–14:50</div>
+    <h2>Herhalen tot de tests groen zijn</h2>
+    <p>Je schrijft een falende test en commit die. Daarna draait de loop:</p>
+    <ol>
+      <li>Draai de tests. Groen? <strong>Stop</strong></li>
+      <li>Rood? Vraag de agent om <strong>één</strong> oorzaak op te lossen</li>
+      <li>Opnieuw, maximaal 5 keer</li>
+    </ol>
+    <p>Een loop is maar zo goed als zijn stopconditie.</p>
+  </div>
+  <div class="shared">
+<pre><code>copilot -p "The tests are failing. Fix ONE cause. ..." --allow-all-tools</code></pre>
+  </div>
+</section>
+
+<!-- 15. Block 5: review first -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 5</div>
+    <h2>Read the script before you run it</h2>
+    <p>Copilot writes the loop. <code>--allow-all-tools</code> lets the agent do <strong>anything</strong> without asking.</p>
+    <ul>
+      <li>When does it stop?</li>
+      <li>What does it run, and what can it change?</li>
+      <li>Is your work committed first?</li>
+    </ul>
+    <p>"Don't change the tests" is a request. <strong>The diff is your check.</strong></p>
+    <p class="card">Full checklist: <code>docs/05-loops.md</code></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 5</div>
+    <h2>Lees het script voordat je het draait</h2>
+    <p>Copilot schrijft de loop. Met <code>--allow-all-tools</code> mag de agent <strong>alles</strong> zonder te vragen.</p>
+    <ul>
+      <li>Wanneer stopt hij?</li>
+      <li>Wat voert hij uit, en wat kan hij aanpassen?</li>
+      <li>Heb je je werk eerst gecommit?</li>
+    </ul>
+    <p>"Blijf van de tests af" is een verzoek. <strong>De diff is je controle.</strong></p>
+    <p class="card">Hele checklist: <code>docs/05-loops.md</code></p>
+  </div>
+</section>
+
+<!-- 16. Block 6: concept -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 6 · 15:05–16:05</div>
+    <h2>MCP: a standard plug for AI tools</h2>
+    <p>A <strong>server</strong> offers tools. A <strong>client</strong>, such as Copilot, calls them.</p>
+    <p>First you create <code>.mcp.json</code> and connect an existing server (Playwright: Copilot drives a browser). Then you build your own.</p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 6 · 15:05–16:05</div>
+    <h2>MCP: een standaardstekker voor AI-tools</h2>
+    <p>Een <strong>server</strong> biedt tools aan. Een <strong>client</strong>, zoals Copilot, roept ze aan.</p>
+    <p>Eerst maak je <code>.mcp.json</code> aan en koppel je een bestaande server (Playwright: Copilot bestuurt een browser). Daarna bouw je er zelf een.</p>
+  </div>
+  <div class="shared">
+<pre><code>Copilot  ──MCP──▶  mcp/index.js  ──HTTP──▶  todo API (127.0.0.1:3000)</code></pre>
+  </div>
+</section>
+
+<!-- 17. Block 6: build and test -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 6</div>
+    <h2>Brief it, test it, then ask it</h2>
+    <ul>
+      <li>Give Copilot the brief from the card</li>
+      <li>Test the server <strong>without</strong> AI first</li>
+      <li>What happens when the API is down?</li>
+    </ul>
+    <p>Then ask your own app:</p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 6</div>
+    <h2>Briefen, testen, en dan vragen</h2>
+    <ul>
+      <li>Geef Copilot de briefing van de kaart</li>
+      <li>Test de server eerst <strong>zonder</strong> AI</li>
+      <li>Wat gebeurt er als de API uitstaat?</li>
+    </ul>
+    <p>Stel daarna een vraag aan je eigen app:</p>
+  </div>
+  <div class="shared">
+<pre><code>What are my open todos?</code></pre>
+<pre><code>docs/06-mcp.md</code></pre>
+  </div>
+</section>
+
+<!-- 18. Block 7: factory -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 7 · 16:05–16:30</div>
+    <h2>The AI factory: a team of agents</h2>
+    <p>One hands out the work, one builds, one checks. <strong>The checker is a tester.</strong></p>
+    <div class="cols">
+      <div><p><strong>You gain</strong></p><ul><li>Independent review</li><li>Fixed roles</li><li>Fresh context</li><li>Work in parallel</li></ul></div>
+      <div><p><strong>You pay</strong></p><ul><li>Overhead</li><li>Tokens</li><li>Handoffs that go wrong</li></ul></div>
+    </div>
+    <p class="card">Card: <code>docs/07-factory.md</code></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 7 · 16:05–16:30</div>
+    <h2>De AI-fabriek: een team van agents</h2>
+    <p>Eén verdeelt het werk, één bouwt, één controleert. <strong>De checker is een tester.</strong></p>
+    <div class="cols">
+      <div><p><strong>Wat je wint</strong></p><ul><li>Onafhankelijke review</li><li>Vaste rollen</li><li>Een frisse context</li><li>Parallel werken</li></ul></div>
+      <div><p><strong>Wat het kost</strong></p><ul><li>Overhead</li><li>Tokens</li><li>Overdrachten die misgaan</li></ul></div>
+    </div>
+    <p class="card">Kaart: <code>docs/07-factory.md</code></p>
+  </div>
+</section>
+
+<!-- 19. Block 7: lid closed -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Block 7</div>
+    <h2>Close your laptop. Does the agent keep working?</h2>
+    <p>Not if it runs on your laptop: when it sleeps, everything stops.</p>
+    <ul>
+      <li>Run the agent on a <strong>machine that stays on</strong> (a server or a Codespace, which has time limits)</li>
+      <li>Or give a GitHub issue to the <strong>Copilot cloud agent</strong>: it comes back with a pull request</li>
+    </ul>
+    <p>Review that pull request like a colleague's.</p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Blok 7</div>
+    <h2>Laptop dicht. Werkt de agent door?</h2>
+    <p>Niet als hij op je laptop draait: gaat die slapen, dan stopt alles.</p>
+    <ul>
+      <li>Draai de agent op een <strong>machine die aan blijft</strong> (een server of een Codespace, die wel tijdslimieten heeft)</li>
+      <li>Of geef een GitHub-issue aan de <strong>Copilot cloud agent</strong>: die komt terug met een pull request</li>
+    </ul>
+    <p>Review die pull request alsof een collega hem maakte.</p>
+  </div>
+</section>
+
+<!-- 20. Wrap-up -->
+<section class="slide">
+  <div data-lang="en">
+    <div class="kicker">Wrap-up · 16:30–16:45</div>
+    <h2>What will you do on Monday?</h2>
+    <ul>
+      <li>One thing that surprised you</li>
+      <li>One thing you'll try at work</li>
+    </ul>
+    <p>You take home your own skills, spec, app and MCP server.</p>
+    <p><strong>Keep distrusting. Keep testing.</strong></p>
+  </div>
+  <div data-lang="nl">
+    <div class="kicker">Afsluiting · 16:30–16:45</div>
+    <h2>Wat ga jij maandag doen?</h2>
+    <ul>
+      <li>Eén ding dat je verraste</li>
+      <li>Eén ding dat je op je werk gaat proberen</li>
+    </ul>
+    <p>Je neemt je eigen skills, spec, app en MCP-server mee naar huis.</p>
+    <p><strong>Blijf wantrouwen. Blijf testen.</strong></p>
+  </div>
+</section>
+
+</main>
+<div id="counter" aria-live="polite"></div>
+
+<script>
+(function () {
+  var slides = document.querySelectorAll('.slide');
+  var buttons = document.querySelectorAll('[data-set-lang]');
+  var counter = document.getElementById('counter');
+  var current = 0;
+  var KEY = 'training-slides-lang';
+
+  function valid(lang) { return lang === 'en' || lang === 'nl'; }
+
+  // localStorage can throw on file:// or in private mode.
+  function remembered() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function remember(lang) {
+    try { localStorage.setItem(KEY, lang); } catch (e) { /* the URL still keeps it */ }
+  }
+
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+    });
+  }
+
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === current); });
+    slides[current].scrollTop = 0;
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+    // The slide number lives in the URL, so a reload stays on the same slide.
+    try { history.replaceState(null, '', location.search + '#' + (current + 1)); } catch (e) {}
+  }
+
+  function chooseLang(lang) {
+    applyLang(lang);
+    remember(lang);
+    // Update ?lang= too, otherwise an old parameter would win again after a reload.
+    try { history.replaceState(null, '', '?lang=' + lang + '#' + (current + 1)); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      chooseLang(b.dataset.setLang);
+      b.blur(); // so that space goes to the next slide again
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    // A flag reached with the Tab key must still work with space and Enter.
+    if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+    var next = null;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].indexOf(e.key) !== -1) next = current + 1;
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].indexOf(e.key) !== -1) next = current - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = slides.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    show(next);
+  });
+
+  function fromHash() { return (parseInt(location.hash.slice(1), 10) || 1) - 1; }
+  window.addEventListener('hashchange', function () { show(fromHash()); });
+
+  var param = new URLSearchParams(location.search).get('lang');
+  var start = valid(param) ? param : valid(remembered()) ? remembered() : 'en';
+  applyLang(start);
+  if (valid(param)) remember(param);
+  show(fromHash());
+})();
+</script>
+</body>
+</html>

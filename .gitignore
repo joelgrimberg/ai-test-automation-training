@@ -1,0 +1,19 @@
+node_modules/
+coverage/
+
+# Local data created by the todo API
+*.db
+*.sqlite
+data/
+
+# Written by the Playwright MCP server
+.playwright-mcp/
+
+# Secrets never go in git
+.env
+.env.*
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.log
