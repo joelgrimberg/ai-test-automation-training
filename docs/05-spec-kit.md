@@ -204,15 +204,17 @@ git commit -m "Add plan and tasks"
 /speckit-analyze
 ```
 
-Read the report. It looks for places where your spec, plan and tasks disagree. Fix the serious ones now,
-before any code exists:
+Read the report. It looks for places where your spec, plan and tasks disagree, and rates each finding
+CRITICAL, HIGH, MEDIUM or LOW. Fix every CRITICAL and HIGH one now, before any code exists. Don't fix
+the MEDIUM and LOW ones: note them (in `notes/analyze.md`), and look at them again after implement.
 
 ```text
-Fix the most serious problems from the analysis in spec.md, plan.md and tasks.md. Change nothing else, and don't write code.
+Fix every CRITICAL and HIGH finding from the analysis in spec.md, plan.md and tasks.md. Change nothing else,
+and don't write code. Write the MEDIUM and LOW findings, unchanged, to notes/analyze.md.
 ```
 
-**Check:** do spec, plan and tasks agree on the endpoints, the web page and the stack? (If the report uses
-other wording than "serious": check at dry run.)
+**Check:** do spec, plan and tasks agree on the endpoints, the web page and the stack? Is every CRITICAL
+and HIGH finding gone, and are the other findings in `notes/analyze.md`?
 
 **If you're stuck (5b, tasks):** do these in order. If the API runs, stop it first.
 
@@ -393,6 +395,10 @@ the tests, and while they fail, ask the agent to fix one thing. It uses `--allow
 **the agent can do anything without asking you**. Read before you run.
 
 ### A. Write a failing test first (Copilot)
+Due dates are **deliberately outside your spec** (it says "no due dates", and the constitution says to build
+only what the spec asks for). This exercise is about the loop. On a real project you would first update the
+spec, or run `/speckit-specify` for the change, and only then write tests.
+
 Make sure everything is committed. Then add a feature as tests only:
 
 ```text

@@ -113,7 +113,7 @@ The diff pane is your test oracle. **Never** accept anything you haven't seen in
 | Weak at | Automating, running several at once | Fewer visuals: you need your own diff view |
 | Start here if… | you're new to agents | you want to automate, or you work keyboard-first |
 
-They share the same ideas: `AGENTS.md`, skills and MCP (`.mcp.json`). What you learn in one,
+They share the same ideas: `AGENTS.md`, skills and MCP (`.mcp.json`, which both read: check at dry run). What you learn in one,
 you can use in the other. There isn't one right setup.
 
 ### Ways to build the layout

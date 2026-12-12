@@ -111,7 +111,7 @@ Don't believe its report: you just checked it against the API.
 
 ### Part 6b: build your own MCP server (45 min)
 
-### 4. Give Copilot the brief (Copilot, 20 min)
+### 4. Give Copilot the brief (Copilot, 25 min)
 The app from step 1 must still be running: your MCP server calls it.
 
 ```text
@@ -195,11 +195,11 @@ The path `mcp/index.js` is relative, so start `copilot` in the repo folder (chec
 ### 7. Ask your own app (Copilot, 5 min)
 
 ```text
-What are my open todos? Add a todo "prepare demo", and then mark it as done.
+What are my open todos? Add a todo "water the plants", and then mark it as done.
 ```
 
 **Check:** Copilot uses your tools (you'll see the tool calls), and the answer matches the API:
-`Invoke-RestMethod "http://localhost:3000/todos?status=open"`. Then **refresh the browser**: is "prepare demo" there, and is it done?
+`Invoke-RestMethod "http://localhost:3000/todos?status=open"`. Then **refresh the browser**: is "water the plants" there, and is it done?
 
 Does it read the code or call the API by itself instead? Say: `Use the todo MCP tool.`
 
