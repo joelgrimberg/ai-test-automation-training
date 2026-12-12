@@ -1,19 +1,22 @@
 # Instructions for AI agents in this repo
 
-Copilot reads this file in VS Code and in the CLI. You write it in **block 1**.
-Replace every TODO with your own rules. Short and specific works best.
+Copilot reads this file in VS Code and in the Copilot CLI. Keep it short.
 
 ## What this project is
-TODO: one or two sentences about the app we're building.
+A small todo app for a training: a web page in `public/` and a REST API in `src/` that stores
+todos in `data/todos.json`. Later an MCP server in `mcp/` that uses the API.
 
 ## Language
-TODO: which language and style should the agent use?
+Plain JavaScript with ES modules on Node. No TypeScript, no build step, no front-end framework.
 
 ## Tests
-TODO: how should tests be written? Which tool, where do they live, how do you run them?
+Vitest and supertest, in `tests/`, run with `npm test`. The test script is `"vitest run"`, never plain `vitest`.
+Tests must not touch the real data file.
 
 ## Always
-TODO: what must the agent do every time? (Think about tests.)
+- Write or update tests for every change, and run them before saying you're done.
+- Keep changes small and tell me which files you changed.
 
 ## Never
-TODO: what must the agent never do?
+- Delete or weaken a failing test to make it pass.
+- Start the server in the middle of a task unless I ask you to.

@@ -1,15 +1,20 @@
-# Block 0: Tooling. Where does your agent live?
+# Block 4: Where does your agent live?
 
-09:30–10:00 · 15 min demo, 15 min hands-on
+11:00–11:45 · 20 min demo, 25 min hands-on
 
 ## Goal
-Your Copilot CLI is logged in, and you have a screen layout where you can talk to the agent
-and watch what it changes.
-
-## Steps
+Your Copilot CLI is logged in, and you have a screen layout where you can talk to the agent,
+edit a little, and watch what changes. You have tried the same small task in VS Code and in the CLI.
 
 All day, "**Copilot CLI**" means `copilot` running in a terminal, and "**Copilot Chat**" means
 the chat panel in VS Code, set to **Agent** mode. Where a card says "Copilot", either is fine.
+
+## The question
+An agent **pane inside the IDE**, or the agent **in the CLI as the main window** with a small editor beside it?
+The demo shows the same small task four times: VS Code with Copilot agent mode, the Copilot CLI,
+the Claude CLI (a demo only: you don't need a licence), and tmux and rex.
+
+## Steps
 
 ### 1. Check that git knows who you are (terminal, 2 min)
 You'll commit your own work today.
@@ -45,46 +50,52 @@ What is in this folder? Explain in five lines what this repo is for. Don't chang
 did it make anything up?
 
 ### 3. Build your layout (Windows Terminal, 7 min)
-1. `Alt+Shift+=` splits side by side. In the new pane, go to the repo folder and run `lazygit`.
-2. With the right pane selected, `Alt+Shift+-` splits it top and bottom. In the new pane, run `yazi`.
+1. `Alt+Shift+=` splits side by side. In the new pane, go to the repo folder and run `micro`.
+2. With the right pane selected, `Alt+Shift+-` splits it top and bottom. In the new pane, run `lazygit`.
 3. `Alt` + arrow keys moves between panes.
 
 ```text
 ┌──────────────────────────────┬──────────────────┐
-│                              │  git diff        │
-│   agent (copilot)            │  (lazygit)       │
+│                              │  micro           │
+│   copilot                    │  (small editor)  │
 │   ← this is where you talk   ├──────────────────┤
-│                              │  file tree       │
-│                              │  (yazi)          │
+│                              │  lazygit         │
+│                              │  (git diff)      │
 └──────────────────────────────┴──────────────────┘
 ```
 
-Prefer to stay in VS Code? Use the split terminal: `copilot` on one side, `lazygit` on the other.
+`micro` works like a normal editor: `Ctrl+S` saves, `Ctrl+Q` quits. Prefer `nvim`? Use that.
+Prefer to stay in VS Code? Use its split terminal: `copilot` on one side, `lazygit` on the other.
 
-**Check:** you can see the agent and the diff at the same time.
+**Check:** you can see the agent, an editor and the diff at the same time.
 
-### 4. See a change appear in the diff (Copilot CLI, 3 min)
+### 4. Give the same prompt twice (Copilot CLI, then Copilot Chat, 10 min)
+In the Copilot CLI:
 
 ```text
 Create a file notes/hello.md with one sentence about what I'm going to learn today.
 ```
 
-Approve the change when asked.
+Approve the change when asked. **Check:** the new file shows up in lazygit. Open it in `micro`.
 
-**Check:** the new file shows up in lazygit. Open it there and read it. Then delete it:
+Tell the CLI `Delete notes/hello.md.` Then give the same creating prompt in Copilot Chat in VS Code
+(Agent mode), and approve the change there.
 
-```text
-Delete notes/hello.md.
-```
+**Check:** write down one thing you liked about each. How did you see the change, and how did you approve it?
 
-**Check:** it's gone from lazygit.
+### 5. Clean up (terminal, 3 min)
+
+Ask either Copilot to delete the file again: `Delete notes/hello.md.`
+
+**Check:** it's gone from lazygit, and `git status` shows nothing new.
 
 ## Done looks like
 - `copilot` answers you in this folder.
-- You can see the agent and the diff side by side.
+- You can see the agent, an editor and the diff side by side.
+- You have tried both the IDE pane and the CLI.
 
 ## Stretch goal
-Do step 4 again in Copilot Chat in VS Code. What's different about how you see and approve the change?
+Ask Copilot to change one line in a file while that file is open in `micro`. What happens? Which pane do you trust?
 
 ## Tester lens
 The diff pane is your test oracle. **Never** accept anything you haven't seen in the diff.
@@ -95,14 +106,14 @@ The diff pane is your test oracle. **Never** accept anything you haven't seen in
 
 ### Two ways to work with an agent
 
-| | **Copilot Chat in VS Code** (Agent mode) | **Copilot CLI** (`copilot`) |
+| | **Agent pane in the IDE** (VS Code + Copilot agent mode) | **Agent in the CLI** (`copilot`, `claude`) + small editor |
 |---|---|---|
-| Where | Side panel in your editor | A terminal |
+| Main window | The editor. The agent is a side panel | The agent. The editor is a small pane |
 | Strong at | Visual diffs, approving per change, getting started | Scripting, loops, parallel sessions, remote machines |
 | Weak at | Automating, running several at once | Fewer visuals: you need your own diff view |
-| Start here if… | you're new to agents | you want to automate, or you like the keyboard |
+| Start here if… | you're new to agents | you want to automate, or you work keyboard-first |
 
-They share the same ideas: `AGENTS.md`, skills and MCP (`.mcp.json`, which you create in block 6). What you learn in one,
+They share the same ideas: `AGENTS.md`, skills and MCP (`.mcp.json`). What you learn in one,
 you can use in the other. There isn't one right setup.
 
 ### Ways to build the layout
@@ -114,6 +125,7 @@ you can use in the other. There isn't one right setup.
 | **WezTerm / Ghostty / iTerm2** | Terminals with split panes | all / macOS and Linux / macOS | nothing |
 | **tmux** | Terminal multiplexer: panes, detach and attach | macOS, Linux, Windows only through WSL | closing the terminal or losing an SSH connection |
 | **Zellij** | A multiplexer that shows its shortcuts on screen | macOS, Linux, WSL | same as tmux |
+| **rex** | A multiplexer with a server and clients (the trainer's own setup) | Linux | same, and you can attach from another client |
 
 ### Can my agent keep working when I close my laptop lid?
 
@@ -125,7 +137,7 @@ What does work:
    A Codespace stops after 30 minutes without activity by default (terminal output counts as
    activity), and after 12 hours at most.
 2. **A cloud agent:** assign a GitHub issue to the Copilot cloud agent. It works in the cloud and
-   opens a pull request, which you review like a colleague's. More in block 7.
+   opens a pull request, which you review like a colleague's.
 
 Short, interactive work happens on your laptop, next to your diff. Long work with a clear issue
 and tests can go to an agent that runs without you.

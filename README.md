@@ -1,7 +1,8 @@
 # From manual tester to AI-assisted test automator
 
-A one-day, hands-on training. You build a small todo app with an API, test it, and
-then build an MCP server so Copilot can use your app. All with AI, on your own laptop.
+A one-day, hands-on training. You build a small todo app that runs in the browser, with an API
+and tests, spec-first with GitHub Spec Kit. Then you build an MCP server so Copilot can use your app.
+All with AI, on your own laptop.
 
 **There is no starter code.** You prompt your way through the whole day, in Copilot
 Chat or the Copilot CLI, and Copilot builds everything. The prompts in `docs/` are
@@ -42,7 +43,7 @@ deprecated."
 | ☐ | uv | latest | `winget install -e --id astral-sh.uv` |
 | ☐ | Copilot CLI | latest | `winget install GitHub.Copilot` |
 | ☐ | lazygit | latest | `winget install -e --id JesseDuffield.lazygit` |
-| ☐ | yazi | latest | `winget install sxyazi.yazi` |
+| ☐ | micro (a small editor) | latest | `winget install zyedidia.micro` |
 | ☐ | Spec Kit (`specify`) | exactly `v1.5.0` | see below |
 
 **Restart VS Code completely** after installing. A new terminal isn't enough: it
@@ -98,7 +99,7 @@ change anything, and don't create any files.
 | uv          | uv --version      | any |
 | Copilot CLI | copilot --version | any |
 | lazygit     | lazygit --version | any |
-| yazi        | yazi --version    | any |
+| micro       | micro --version   | any |
 | Spec Kit    | specify --version | EXACTLY v1.5.0. Not a minimum: newer or older is a FAIL. Ignore a leading "v" |
 
 Reply with one table with the columns Tool, Required, Found and PASS/FAIL. If a command
@@ -108,24 +109,23 @@ Under the table, say how to fix each FAIL.
 
 ## Schedule
 
-| Time | Block | What you have at the end |
-|---|---|---|
-| 09:00–09:30 | Introduction | A laptop that works |
-| 09:30–10:00 | 0. Tooling: where does your agent live? | Your own split-screen layout |
-| 10:00–10:40 | 1. From prompt to brief to skill | `AGENTS.md` and your first skill |
-| 10:40–11:10 | 2. Get grilled: `/grill-me` | A sharper idea for your app |
-| 11:10–11:25 | Break | |
-| 11:25–12:35 | 3. Spec-first with GitHub Spec Kit | A spec, a plan and a task list |
-| 12:35–13:15 | Lunch | |
-| 13:15–14:10 | 4. Build and test the API | A working todo API with passing tests |
-| 14:10–14:50 | 5. Loops from the command line | A new feature, built by a test-driven loop |
-| 14:50–15:05 | Break | |
-| 15:05–16:05 | 6. MCP: let AI use your app | Your own MCP server, connected to Copilot |
-| 16:05–16:30 | 7. The AI factory and agents that keep working | A look at teams of agents |
-| 16:30–16:45 | Wrap-up | Your next step for Monday |
+| Time | Block | Type | Output by the end of the block |
+|---|---|---|---|
+| 09:00–09:30 | 1. Intro: the subject (AI), agenda, the "don't touch it" video, quick laptop check (by prompting) | — | Everyone's environment works |
+| 09:30–10:15 | 2. State of AI: five levels | Demo + talk | A map of the levels; the cloud-agent issue is assigned (comes back at the wrap-up) |
+| 10:15–10:45 | 3. The effects of AI | Discussion | Each person's "one thing I'll watch out for" |
+| 10:45–11:00 | ☕ Break | | |
+| 11:00–11:45 | 4. Where does your agent live? VS Code + Copilot, Copilot CLI, Claude CLI, tmux, rex | Demo 20 / hands-on 25 | Their own layout: agent CLI + small editor + diff |
+| 11:45–12:30 | 5a. Spec Kit: the *what*: constitution → grill-me → specify → clarify | Hands-on | `constitution.md`, `notes/grilled.md`, `spec.md` (clarified) |
+| 12:30–13:15 | 🍽 Lunch | | |
+| 13:15–14:40 | 5b. Spec Kit: the *how*: plan → tasks → analyze → implement | Hands-on | Todo app running in the browser, API tests green, one planted bug caught |
+| 14:40–14:55 | ☕ Break | | |
+| 14:55–16:20 | 6. MCP: what it is, MCP vs API, connect one, build one | Concept 15 / hands-on 70 | Playwright MCP driving *their own* app, plus their own todo MCP server |
+| 16:20–16:45 | Wrap-up: review the cloud agent's PR together, retro, Monday | — | Each person's personal next step |
 
-In block 6 you create `.mcp.json` by prompting and connect the Playwright MCP server. Then you
-build your own MCP server, using the prompt in `docs/06-mcp.md`, and add it to the same file.
+Each block has a page in `docs/`: [state of AI](docs/02-state-of-ai.md), [effects](docs/03-effects.md),
+[tooling](docs/04-tooling.md), [Spec Kit](docs/05-spec-kit.md) and [MCP](docs/06-mcp.md).
+You create `.mcp.json` yourself in block 6, by prompting.
 
 ## Fallen behind?
 
@@ -133,31 +133,37 @@ No problem. There's a checkpoint branch to jump to:
 
 | Branch | Where you are |
 |---|---|
-| `checkpoint/03-spec` | Spec and task list are done |
-| `checkpoint/04-api` | The API works and its tests pass |
-| `checkpoint/05-loop` | The loop feature is added |
+| `checkpoint/05a-spec` | The constitution, `notes/grilled.md` and the clarified spec are done |
+| `checkpoint/05b-tasks` | The plan and the task list are done |
+| `checkpoint/05-app` | The app works and its tests pass |
 | `checkpoint/06-mcp` | The MCP server is done |
 
-Save your own work first, then switch. The first line deletes the todos you made while testing,
-because the app on another branch may not be able to read them.
+Do these steps **in this order**:
+
+1. **Stop the API first:** press `Ctrl+C` in the terminal where `npm start` runs. If you don't, the
+   new one can't start (port 3000 is taken) and the old code keeps answering.
+2. Delete your test data, because the app on another branch may not be able to read it.
+3. Save your own work, then switch.
+4. Install what the app needs.
 
 ```powershell
 Remove-Item data\todos.json -ErrorAction SilentlyContinue
 git add -A
 git commit -m "My work so far"
-git switch checkpoint/04-api
+git switch checkpoint/05-app
 npm install
 ```
 
-Skip `npm install` for `checkpoint/03-spec`: there's no app yet at that point.
+For `checkpoint/05a-spec` and `checkpoint/05b-tasks`, skip `npm install`: there's no app yet at that point.
+When you need the app, start it again with `npm start`.
 
 ## What's in this repo
 
 | Path | What it is |
 |---|---|
-| `AGENTS.md` | Instructions for the AI. You write these in block 1 |
-| `docs/templates/` | Templates for a brief, a skill and the constitution |
+| `AGENTS.md` | Instructions for the AI: the rules of this project |
+| `docs/` | One page per block, with the prompts, and `templates/` with the constitution (two gaps for you to fill) |
 | `slides/index.html` | The presentation, in English and Dutch |
-| `.github/skills/grill-me/` | The `/grill-me` skill by Matt Pocock (block 2). A pinned older version, MIT licensed |
+| `.github/skills/grill-me/` | The `/grill-me` skill by Matt Pocock (block 5a). A pinned older version, MIT licensed |
 
-Everything else (the app, its tests, the MCP server and `.mcp.json`) is made by you and Copilot.
+Everything else (`public/`, `src/`, `tests/`, `mcp/`, `package.json` and `.mcp.json`) is made by you and Copilot.
