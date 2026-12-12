@@ -109,7 +109,7 @@ Don't believe its report: you just checked it against the API.
 
 ---
 
-### Part 6b: build your own MCP server (45 min)
+### Part 6b: build your own MCP server (50 min)
 
 ### 4. Give Copilot the brief (Copilot, 25 min)
 The app from step 1 must still be running: your MCP server calls it.

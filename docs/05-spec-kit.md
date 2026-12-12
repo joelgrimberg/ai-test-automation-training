@@ -318,6 +318,8 @@ test, and the tests that would still pass if the code were wrong. Don't change a
 **Check:** open one test file yourself. Does each test check the response body, or only the status? The web
 page has no automated test today: who checks it? (You just did, by hand.)
 
+Also read `notes/analyze.md`: is any of it still true? Fix or note it.
+
 ```text
 Add tests for the gaps you listed. Run "npm test".
 ```
