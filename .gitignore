@@ -17,3 +17,6 @@ data/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local-only media (third-party clips, not ours to share)
+slides/media/

@@ -49,6 +49,37 @@ Read .github/skills/grill-me/SKILL.md and explain in five lines what it makes yo
 
 **Check:** does the explanation match what you read in the file? Did it make anything up?
 
+### AGENTS.md or SKILL.md?
+
+| | `AGENTS.md` | `SKILL.md` |
+|---|---|---|
+| Loaded | Always, in full | Only the description at first; the full body when relevant |
+| Scope | One repo or directory | One task or capability |
+| Format | Free Markdown | Frontmatter (name, description) plus Markdown |
+| Extras | None | Can include `scripts/`, `references/`, `assets/` |
+| Reuse | Specific to that project | Reusable across projects and tools |
+| Answers | "What do I need to know to work here?" | "How do I do X well?" |
+
+### Exercise: three small skill exercises (10 min)
+1. **Sort it (1 min).** Does each line belong in `AGENTS.md` or in a skill?
+   "We test with Vitest" · "How to write a good bug report" · "Tests live in `tests/`" · "How to review a pull request"
+2. **Write one (5 min).** Ask Copilot:
+   ```text
+   Create .github/skills/bug-report/SKILL.md. It turns a rough note into a bug report
+   with: title, steps to reproduce, expected result, actual result. Keep it under 20 lines.
+   ```
+   **Check:** open the file. Does it have a `name` and a `description`? Is the description written as words you'd type?
+3. **Test it (4 min).** Open a **new** chat and type: `I clicked save and nothing happened`.
+   Did it use your skill? If you had to explain more, the skill isn't finished:
+   improve the `description`, not your prompt.
+
+<details>
+<summary>Answers to exercise 1</summary>
+
+- `AGENTS.md`: "We test with Vitest" and "Tests live in `tests/`". They're facts about *this* project.
+- Skill: "How to write a good bug report" and "How to review a pull request". They're *how to do X well*, in any project.
+</details>
+
 ## The lid question
 "What happens to my agent when I close my laptop lid?" At level 5 the answer is: it keeps working,
 if it isn't running on your laptop. See the end of [`04-tooling.md`](04-tooling.md).
