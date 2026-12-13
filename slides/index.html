@@ -39,6 +39,8 @@
     display: inline-block; align-self: flex-start; background: var(--chip); color: var(--muted);
     font-size: .72rem; font-weight: 400; padding: .18rem .55rem; border-radius: .3rem; margin-bottom: .7rem;
   }
+  .kicker b { color: var(--strong); font-weight: 500; }
+  .kicker b + span::before { content: "›"; margin: 0 .45em; color: var(--muted); }
   p { margin-bottom: .6rem; }
   ul, ol { margin: 0 0 .6rem 1.2rem; }
   ol { margin-left: 2rem; }
@@ -218,14 +220,14 @@
            onerror="this.remove()"></video>
     <div>
       <div data-lang="en">
-        <span class="kicker">intro · AI</span>
+        <span class="kicker"><b>Intro</b><span>Why we're here</span></span>
         <h2>It works. Nobody knows why. Don't touch it.</h2>
         <p>This is how a lot of people build with AI today: the agent writes the code, it seems to run, and nobody dares to change anything.</p>
         <p>That isn't a strategy. It's a test gap.</p>
         <p class="muted">Today we do the opposite: you tell the agent <strong>what</strong> to build, and you <strong>prove</strong> that it works.</p>
       </div>
       <div data-lang="nl">
-        <span class="kicker">intro · AI</span>
+        <span class="kicker"><b>Intro</b><span>Waarom we hier zijn</span></span>
         <h2>Het werkt. Niemand weet waarom. Niet aankomen.</h2>
         <p>Zo bouwen veel mensen nu met AI: de agent schrijft de code, het lijkt te draaien, en niemand durft er nog iets aan te veranderen.</p>
         <p>Dat is geen strategie. Dat is een testgat.</p>
@@ -238,7 +240,7 @@
 <!-- 3. Theme -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">1 · Intro</div>
+    <div class="kicker"><b>Intro</b><span>The theme of the day</span></div>
     <h2>AI output is a system under test</h2>
     <p>You already have the most important AI skill: <strong>distrust</strong>.</p>
     <ul>
@@ -251,7 +253,7 @@
     </ul>
   </div>
   <div data-lang="nl">
-    <div class="kicker">1 · Intro</div>
+    <div class="kicker"><b>Intro</b><span>Het thema van de dag</span></div>
     <h2>AI-output is een systeem dat je test</h2>
     <p>De belangrijkste AI-vaardigheid heb je al: <strong>wantrouwen</strong>.</p>
     <ul>
@@ -271,16 +273,16 @@
     <h2>Today</h2>
     <table class="agenda">
       <tr><th>Time</th><th>Block</th><th>You leave with</th></tr>
-      <tr><td>09:00–09:30</td><td>1. Intro</td><td class="muted">a working laptop</td></tr>
-      <tr><td>09:30–10:15</td><td>2. State of AI: five levels</td><td class="muted">a map of where AI stands</td></tr>
-      <tr><td>10:15–10:45</td><td>3. The effects of AI</td><td class="muted">one thing you'll watch out for</td></tr>
+      <tr><td>09:00–09:30</td><td>Intro</td><td class="muted">a working laptop</td></tr>
+      <tr><td>09:30–10:15</td><td>State of AI: five levels</td><td class="muted">a map of where AI stands</td></tr>
+      <tr><td>10:15–10:45</td><td>Effects of AI</td><td class="muted">one thing you'll watch out for</td></tr>
       <tr><td>10:45–11:00</td><td>Break</td><td></td></tr>
-      <tr><td>11:00–11:45</td><td>4. Where does your agent live?</td><td class="muted">your own layout</td></tr>
-      <tr><td>11:45–12:30</td><td>5a. Spec Kit: the <em>what</em></td><td class="muted">a clarified spec</td></tr>
+      <tr><td>11:00–11:45</td><td>Tooling: where does your agent live?</td><td class="muted">your own layout</td></tr>
+      <tr><td>11:45–12:30</td><td>Spec Kit: the <em>what</em></td><td class="muted">a clarified spec</td></tr>
       <tr><td>12:30–13:15</td><td>Lunch</td><td></td></tr>
-      <tr><td>13:15–14:40</td><td>5b. Spec Kit: the <em>how</em></td><td class="muted">a todo app in your browser</td></tr>
+      <tr><td>13:15–14:40</td><td>Spec Kit: the <em>how</em></td><td class="muted">a todo app in your browser</td></tr>
       <tr><td>14:40–14:55</td><td>Break</td><td></td></tr>
-      <tr><td>14:55–16:20</td><td>6. MCP</td><td class="muted">your own MCP server</td></tr>
+      <tr><td>14:55–16:20</td><td>MCP</td><td class="muted">your own MCP server</td></tr>
       <tr><td>16:20–16:45</td><td>Wrap-up</td><td class="muted">your next step on Monday</td></tr>
     </table>
   </div>
@@ -288,16 +290,16 @@
     <h2>Vandaag</h2>
     <table class="agenda">
       <tr><th>Tijd</th><th>Blok</th><th>Je gaat naar huis met</th></tr>
-      <tr><td>09:00–09:30</td><td>1. Intro</td><td class="muted">een werkende laptop</td></tr>
-      <tr><td>09:30–10:15</td><td>2. Waar staat AI: vijf niveaus</td><td class="muted">een kaart van waar AI staat</td></tr>
-      <tr><td>10:15–10:45</td><td>3. Wat AI met ons doet</td><td class="muted">één ding waar je op gaat letten</td></tr>
+      <tr><td>09:00–09:30</td><td>Intro</td><td class="muted">een werkende laptop</td></tr>
+      <tr><td>09:30–10:15</td><td>Waar staat AI: vijf niveaus</td><td class="muted">een kaart van waar AI staat</td></tr>
+      <tr><td>10:15–10:45</td><td>Wat AI met ons doet</td><td class="muted">één ding waar je op gaat letten</td></tr>
       <tr><td>10:45–11:00</td><td>Pauze</td><td></td></tr>
-      <tr><td>11:00–11:45</td><td>4. Waar woont je agent?</td><td class="muted">je eigen opstelling</td></tr>
-      <tr><td>11:45–12:30</td><td>5a. Spec Kit: het <em>wat</em></td><td class="muted">een uitgekristalliseerde spec</td></tr>
+      <tr><td>11:00–11:45</td><td>Tooling: waar woont je agent?</td><td class="muted">je eigen opstelling</td></tr>
+      <tr><td>11:45–12:30</td><td>Spec Kit: het <em>wat</em></td><td class="muted">een uitgekristalliseerde spec</td></tr>
       <tr><td>12:30–13:15</td><td>Lunch</td><td></td></tr>
-      <tr><td>13:15–14:40</td><td>5b. Spec Kit: het <em>hoe</em></td><td class="muted">een todo-app in je browser</td></tr>
+      <tr><td>13:15–14:40</td><td>Spec Kit: het <em>hoe</em></td><td class="muted">een todo-app in je browser</td></tr>
       <tr><td>14:40–14:55</td><td>Pauze</td><td></td></tr>
-      <tr><td>14:55–16:20</td><td>6. MCP</td><td class="muted">je eigen MCP-server</td></tr>
+      <tr><td>14:55–16:20</td><td>MCP</td><td class="muted">je eigen MCP-server</td></tr>
       <tr><td>16:20–16:45</td><td>Afsluiting</td><td class="muted">je volgende stap op maandag</td></tr>
     </table>
   </div>
@@ -306,24 +308,24 @@
 <!-- 5. How today works -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">1 · Intro</div>
+    <div class="kicker"><b>Intro</b><span>How today works</span></div>
     <h2>You prompt, Copilot builds</h2>
     <p>There's no starter code. The <strong>prompts are the code</strong> of this training.</p>
     <ul>
       <li>Every block has a card in <code>docs/eng/</code>, from <code>02</code> to <code>06</code></li>
       <li>Copy the prompt, give it to Copilot, then <strong>check</strong> what came back</li>
-      <li>Stuck in block 5 or 6? Each card says which checkpoint branch gets you back in</li>
+      <li>Stuck during Spec Kit or MCP? Each card says which checkpoint branch gets you back in</li>
     </ul>
     <p class="card">First: paste the check prompt from the <code>README</code> into the Copilot CLI</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">1 · Intro</div>
+    <div class="kicker"><b>Intro</b><span>Hoe vandaag werkt</span></div>
     <h2>Jij prompt, Copilot bouwt</h2>
     <p>Er is geen startcode. De <strong>prompts zijn de code</strong> van deze training.</p>
     <ul>
       <li>Bij elk blok hoort een kaart in <code>docs/nl/</code>, van <code>02</code> tot <code>06</code></li>
       <li>Kopieer de prompt, geef hem aan Copilot en <strong>controleer</strong> wat je terugkrijgt</li>
-      <li>Vastgelopen in blok 5 of 6? Op elke kaart staat met welke checkpoint-branch je weer aanhaakt</li>
+      <li>Vastgelopen bij Spec Kit of MCP? Op elke kaart staat met welke checkpoint-branch je weer aanhaakt</li>
     </ul>
     <p class="card">Eerst: plak de controleprompt uit de <code>README</code> in de Copilot CLI</p>
   </div>
@@ -332,11 +334,11 @@
 <!-- 6. Block 2: five levels -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">2 · State of AI</div>
+    <div class="kicker"><b>State of AI</b><span>Five levels</span></div>
     <h2>Five levels of working with AI</h2>
   </div>
   <div data-lang="nl">
-    <div class="kicker">2 · Waar staat AI</div>
+    <div class="kicker"><b>Waar staat AI</b><span>Vijf niveaus</span></div>
     <h2>Vijf niveaus van werken met AI</h2>
   </div>
   <div class="levels">
@@ -355,7 +357,7 @@
 <!-- 7. Block 2: levels 1 and 2 -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">2 · Levels 1 and 2</div>
+    <div class="kicker"><b>State of AI</b><span>Autocomplete and assistant</span></div>
     <h2>Autocomplete and the small prompt</h2>
     <div class="cols">
       <div>
@@ -370,7 +372,7 @@
     <p class="muted">This is where most people are. It's useful, and it's also where "it works, don't touch it" starts.</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">2 · Niveau 1 en 2</div>
+    <div class="kicker"><b>Waar staat AI</b><span>Autocomplete en assistent</span></div>
     <h2>Autocomplete en de kleine prompt</h2>
     <div class="cols">
       <div>
@@ -389,24 +391,24 @@
 <!-- 8. Block 2: level 3 + skills -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">2 · Level 3</div>
+    <div class="kicker"><b>State of AI</b><span>The big assistant</span></div>
     <h2>The big assistant: an agent on your project</h2>
     <p>It reads the repo, changes files and runs commands. Two things teach it your project:</p>
     <ul>
       <li><code>AGENTS.md</code>: the house rules it reads every time</li>
       <li>A <strong>skill</strong>: one page, one job, called with <code>/name</code></li>
     </ul>
-    <p>A good skill is small. You'll use this one in block 5:</p>
+    <p>A good skill is small. You'll use this one with Spec Kit:</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">2 · Niveau 3</div>
+    <div class="kicker"><b>Waar staat AI</b><span>De grote assistent</span></div>
     <h2>De grote assistent: een agent op je project</h2>
     <p>Hij leest de repo, past bestanden aan en voert commando's uit. Twee dingen leren hem je project kennen:</p>
     <ul>
       <li><code>AGENTS.md</code>: de huisregels die hij elke keer leest</li>
       <li>Een <strong>skill</strong>: één pagina, één taak, aangeroepen met <code>/name</code></li>
     </ul>
-    <p>Een goede skill is klein. Deze gebruik je in blok 5:</p>
+    <p>Een goede skill is klein. Deze gebruik je bij Spec Kit:</p>
   </div>
   <div class="shared">
 <pre><code>.github/skills/grill-me/SKILL.md
@@ -421,7 +423,7 @@ Interview me relentlessly ... Ask the questions one at a time.</code></pre>
 <!-- 9. Block 2: AGENTS.md vs SKILL.md -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">2 · Level 3 · Skills</div>
+    <div class="kicker"><b>State of AI</b><span>Skills</span></div>
     <h2><code>AGENTS.md</code> or <code>SKILL.md</code>?</h2>
     <table class="compact">
       <tr><th></th><th class="keepcase">AGENTS.md</th><th class="keepcase">SKILL.md</th></tr>
@@ -435,7 +437,7 @@ Interview me relentlessly ... Ask the questions one at a time.</code></pre>
     <p class="question">Who already uses skills? What for?</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">2 · Niveau 3 · Skills</div>
+    <div class="kicker"><b>Waar staat AI</b><span>Skills</span></div>
     <h2><code>AGENTS.md</code> of <code>SKILL.md</code>?</h2>
     <table class="compact">
       <tr><th></th><th class="keepcase">AGENTS.md</th><th class="keepcase">SKILL.md</th></tr>
@@ -453,7 +455,7 @@ Interview me relentlessly ... Ask the questions one at a time.</code></pre>
 <!-- 10. Block 2: skill exercises -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">2 · Skills · Exercise (10 min)</div>
+    <div class="kicker"><b>State of AI</b><span>Skills: exercise (10 min)</span></div>
     <h2>Three small skill exercises</h2>
     <ol>
       <li><strong>Sort it (1 min).</strong> AGENTS.md or a skill? "We test with Vitest" · "How to write a good bug report" · "Tests live in <code>tests/</code>" · "How to review a pull request"</li>
@@ -461,7 +463,7 @@ Interview me relentlessly ... Ask the questions one at a time.</code></pre>
     </ol>
   </div>
   <div data-lang="nl">
-    <div class="kicker">2 · Skills · Opdracht (10 min)</div>
+    <div class="kicker"><b>Waar staat AI</b><span>Skills: opdracht (10 min)</span></div>
     <h2>Drie kleine skill-opdrachten</h2>
     <ol>
       <li><strong>Sorteer (1 min).</strong> AGENTS.md of een skill? "We testen met Vitest" · "Hoe schrijf je een goed bugrapport" · "Tests staan in <code>tests/</code>" · "Hoe review je een pull request"</li>
@@ -487,12 +489,12 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
 <!-- 11. Block 2: level 4 -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">2 · Level 4</div>
+    <div class="kicker"><b>State of AI</b><span>The agentic team</span></div>
     <h2>The agentic team</h2>
     <p>Several agents, each with one role. One hands out the work, one builds, one checks. <strong>The checker is a tester.</strong> A fourth one, the participant, rehearsed this training day.</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">2 · Niveau 4</div>
+    <div class="kicker"><b>Waar staat AI</b><span>Het agent-team</span></div>
     <h2>Het agent-team</h2>
     <p>Meerdere agents, elk met één rol. Eén verdeelt het werk, één bouwt, één controleert. <strong>De checker is een tester.</strong> Een vierde, de deelnemer, heeft deze trainingsdag geoefend.</p>
   </div>
@@ -516,14 +518,14 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
 <!-- 12. Block 2: level 5 -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">2 · Level 5</div>
+    <div class="kicker"><b>State of AI</b><span>The factory</span></div>
     <h2>The factory: work that continues without you</h2>
     <p>Agents that start from an issue or a schedule, and come back with a pull request.</p>
     <p><strong>Right now:</strong> we give a GitHub issue to the Copilot cloud agent and close the laptop. At the end of the day we review its pull request together.</p>
     <p>Close your laptop. Does an agent on your laptop keep working? <strong>No</strong>: when it sleeps, everything stops. It has to run somewhere that stays on (a server, a Codespace, the cloud).</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">2 · Niveau 5</div>
+    <div class="kicker"><b>Waar staat AI</b><span>De fabriek</span></div>
     <h2>De fabriek: werk dat doorgaat zonder jou</h2>
     <p>Agents die starten vanuit een issue of een schema, en terugkomen met een pull request.</p>
     <p><strong>Nu meteen:</strong> we geven een GitHub-issue aan de Copilot cloud agent en klappen de laptop dicht. Aan het eind van de dag reviewen we samen zijn pull request.</p>
@@ -537,7 +539,7 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
 <!-- 13. Block 3: effects -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">3 · The effects of AI</div>
+    <div class="kicker"><b>Effects of AI</b><span>Three statements</span></div>
     <h2>What does AI do to the people using it?</h2>
     <ul>
       <li><strong>Brain fry</strong>: switching between agents, prompts and reviews all day is tiring in a new way</li>
@@ -546,7 +548,7 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
     </ul>
   </div>
   <div data-lang="nl">
-    <div class="kicker">3 · Wat AI met ons doet</div>
+    <div class="kicker"><b>Wat AI met ons doet</b><span>Drie stellingen</span></div>
     <h2>Wat doet AI met de mensen die het gebruiken?</h2>
     <ul>
       <li><strong>Brain fry</strong>: de hele dag schakelen tussen agents, prompts en reviews is op een nieuwe manier vermoeiend</li>
@@ -559,7 +561,7 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
 <!-- 14. Block 3: discussion -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">3 · Discussion</div>
+    <div class="kicker"><b>Effects of AI</b><span>Discussion</span></div>
     <h2>Your turn: what else?</h2>
     <div class="cols">
       <div>
@@ -585,7 +587,7 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
     <p class="card">Card: <code>docs/eng/03-effects.md</code></p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">3 · Discussie</div>
+    <div class="kicker"><b>Wat AI met ons doet</b><span>Discussie</span></div>
     <h2>Jullie beurt: wat nog meer?</h2>
     <div class="cols">
       <div>
@@ -615,7 +617,7 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
 <!-- 15. Block 4: two ways -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">4 · Where does your agent live?</div>
+    <div class="kicker"><b>Tooling</b><span>IDE pane or CLI</span></div>
     <h2>Agent in a pane, or agent in the main window?</h2>
     <table>
       <tr><th></th><th>Agent pane in the IDE</th><th>Agent in the CLI + small editor</th></tr>
@@ -627,7 +629,7 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
     <p class="muted">Same concepts in both: <code>AGENTS.md</code>, skills, <code>.mcp.json</code>.</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">4 · Waar woont je agent?</div>
+    <div class="kicker"><b>Tooling</b><span>IDE-paneel of CLI</span></div>
     <h2>Agent in een paneel, of agent in het hoofdvenster?</h2>
     <table>
       <tr><th></th><th>Agentpaneel in de IDE</th><th>Agent in de CLI + kleine editor</th></tr>
@@ -643,7 +645,7 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
 <!-- 16. Block 4: the tools -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">4 · The tools</div>
+    <div class="kicker"><b>Tooling</b><span>The tools</span></div>
     <h2>What you'll see in the demo</h2>
     <table>
       <tr><th>Tool</th><th>What it is</th><th>Today</th></tr>
@@ -652,11 +654,11 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
       <tr><td>Claude CLI</td><td><code>claude</code>: another vendor, same ideas</td><td>demo</td></tr>
       <tr><td>Windows Terminal</td><td>Split panes on Windows</td><td>you use it</td></tr>
       <tr><td>tmux</td><td>Panes and sessions that survive closing the terminal (WSL on Windows)</td><td>demo</td></tr>
-      <tr><td>rex</td><td>Joel's multiplexer, running the agent team from block 2</td><td>demo</td></tr>
+      <tr><td>rex</td><td>Joel's multiplexer, running the agent team you saw earlier</td><td>demo</td></tr>
     </table>
   </div>
   <div data-lang="nl">
-    <div class="kicker">4 · De tools</div>
+    <div class="kicker"><b>Tooling</b><span>De tools</span></div>
     <h2>Wat je in de demo ziet</h2>
     <table>
       <tr><th>Tool</th><th>Wat het is</th><th>Vandaag</th></tr>
@@ -665,7 +667,7 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
       <tr><td>Claude CLI</td><td><code>claude</code>: een andere leverancier, dezelfde ideeën</td><td>demo</td></tr>
       <tr><td>Windows Terminal</td><td>Gesplitste panelen op Windows</td><td>gebruik je zelf</td></tr>
       <tr><td>tmux</td><td>Panelen en sessies die het sluiten van de terminal overleven (WSL op Windows)</td><td>demo</td></tr>
-      <tr><td>rex</td><td>Joels multiplexer, waarin het agent-team uit blok 2 draait</td><td>demo</td></tr>
+      <tr><td>rex</td><td>Joels multiplexer, waarin het agent-team van eerder vandaag draait</td><td>demo</td></tr>
     </table>
   </div>
 </section>
@@ -673,13 +675,13 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
 <!-- 17. Block 4: layout exercise -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">4 · Exercise</div>
+    <div class="kicker"><b>Tooling</b><span>Exercise: your layout</span></div>
     <h2>Talk on the left, watch on the right</h2>
     <p>Build this in Windows Terminal. Give the same small prompt once in VS Code and once here. What did you like about each?</p>
     <p><strong>The diff is your test oracle: never accept what you haven't seen in it.</strong></p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">4 · Opdracht</div>
+    <div class="kicker"><b>Tooling</b><span>Opdracht: je opstelling</span></div>
     <h2>Links praten, rechts meekijken</h2>
     <p>Bouw dit in Windows Terminal. Geef dezelfde kleine prompt één keer in VS Code en één keer hier. Wat beviel je aan elk?</p>
     <p><strong>De diff is je testorakel: keur nooit iets goed dat je er niet in hebt gezien.</strong></p>
@@ -722,16 +724,16 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
 <!-- 18. Block 5: what we build -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">5 · Spec Kit</div>
+    <div class="kicker"><b>Spec Kit</b><span>Spec first</span></div>
     <h2>Spec first, then the code</h2>
     <p>"Just build me something" can't be tested: nobody wrote down what <strong>right</strong> means.</p>
-    <p>With GitHub Spec Kit you write down <em>what</em> first (5a), then let the agent work out <em>how</em> (5b). By the end of block 5, this runs in your browser:</p>
+    <p>With GitHub Spec Kit you write down <em>what</em> first, then let the agent work out <em>how</em>. By the end of Spec Kit, this runs in your browser:</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">5 · Spec Kit</div>
+    <div class="kicker"><b>Spec Kit</b><span>Eerst de spec</span></div>
     <h2>Eerst de spec, dan de code</h2>
     <p>"Bouw maar iets" is niet te testen: niemand heeft opgeschreven wat <strong>goed</strong> is.</p>
-    <p>Met GitHub Spec Kit schrijf je eerst op <em>wat</em> (5a) en laat je de agent daarna uitzoeken <em>hoe</em> (5b). Aan het eind van blok 5 draait dit in je browser:</p>
+    <p>Met GitHub Spec Kit schrijf je eerst op <em>wat</em> en laat je de agent daarna uitzoeken <em>hoe</em>. Aan het eind van Spec Kit draait dit in je browser:</p>
   </div>
   <div class="shared">
 <pre><code>browser ──▶ public/index.html (plain JS) ──fetch──▶ API (Express) ──▶ data/todos.json
@@ -743,15 +745,15 @@ tests (Vitest + supertest) ─────────────────�
 <!-- 19. Block 5: the phases -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">5 · The phases</div>
+    <div class="kicker"><b>Spec Kit</b><span>The phases</span></div>
     <h2>Seven phases, and you review each one</h2>
     <table class="compact">
       <tr><th></th><th>Phase</th><th>Output</th><th>Your review question</th></tr>
-      <tr><td>5a</td><td><code>/speckit-constitution</code></td><td>constitution.md</td><td>Which principles are missing?</td></tr>
+      <tr><td><em>what</em></td><td><code>/speckit-constitution</code></td><td>constitution.md</td><td>Which principles are missing?</td></tr>
       <tr><td></td><td><code>/grill-me</code></td><td>notes/grilled.md</td><td>Which question surprised you?</td></tr>
       <tr><td></td><td><code>/speckit-specify</code></td><td>spec.md</td><td>Can every requirement pass or fail?</td></tr>
       <tr><td></td><td><code>/speckit-clarify</code></td><td>spec.md, sharper</td><td>Where are the boundary values?</td></tr>
-      <tr><td>5b</td><td><code>/speckit-plan</code></td><td>plan.md</td><td>Did it pick the stack from the card?</td></tr>
+      <tr><td><em>how</em></td><td><code>/speckit-plan</code></td><td>plan.md</td><td>Did it pick the stack from the card?</td></tr>
       <tr><td></td><td><code>/speckit-tasks</code></td><td>tasks.md</td><td>A test task for every endpoint?</td></tr>
       <tr><td></td><td><code>/speckit-analyze</code></td><td>a report</td><td>Do spec, plan and tasks agree?</td></tr>
       <tr><td></td><td><code>/speckit-implement</code></td><td>code + tests</td><td>Green? Works in the browser?</td></tr>
@@ -759,15 +761,15 @@ tests (Vitest + supertest) ─────────────────�
     <p class="card">Card: <code>docs/eng/05-spec-kit.md</code></p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">5 · De fases</div>
+    <div class="kicker"><b>Spec Kit</b><span>De fases</span></div>
     <h2>Zeven fases, en jij controleert elke fase</h2>
     <table class="compact">
       <tr><th></th><th>Fase</th><th>Resultaat</th><th>Jouw reviewvraag</th></tr>
-      <tr><td>5a</td><td><code>/speckit-constitution</code></td><td>constitution.md</td><td>Welke principes ontbreken?</td></tr>
+      <tr><td><em>wat</em></td><td><code>/speckit-constitution</code></td><td>constitution.md</td><td>Welke principes ontbreken?</td></tr>
       <tr><td></td><td><code>/grill-me</code></td><td>notes/grilled.md</td><td>Welke vraag verraste je?</td></tr>
       <tr><td></td><td><code>/speckit-specify</code></td><td>spec.md</td><td>Kan elke eis slagen of falen?</td></tr>
       <tr><td></td><td><code>/speckit-clarify</code></td><td>spec.md, scherper</td><td>Waar zitten de grenswaarden?</td></tr>
-      <tr><td>5b</td><td><code>/speckit-plan</code></td><td>plan.md</td><td>Koos hij de stack van de kaart?</td></tr>
+      <tr><td><em>hoe</em></td><td><code>/speckit-plan</code></td><td>plan.md</td><td>Koos hij de stack van de kaart?</td></tr>
       <tr><td></td><td><code>/speckit-tasks</code></td><td>tasks.md</td><td>Een testtaak voor elk endpoint?</td></tr>
       <tr><td></td><td><code>/speckit-analyze</code></td><td>een rapport</td><td>Kloppen spec, plan en taken met elkaar?</td></tr>
       <tr><td></td><td><code>/speckit-implement</code></td><td>code + tests</td><td>Groen? Werkt het in de browser?</td></tr>
@@ -779,7 +781,7 @@ tests (Vitest + supertest) ─────────────────�
 <!-- 20. Block 5a: constitution + grill-me -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">5a · The <em>what</em></div>
+    <div class="kicker"><b>Spec Kit</b><span>Constitution and grill-me</span></div>
     <h2>Rules first, then get grilled</h2>
     <ol>
       <li><strong>Constitution</strong>: the rules every later phase must follow. Ours has <strong>two gaps</strong>: add "every endpoint has API tests", and one principle of your own</li>
@@ -787,7 +789,7 @@ tests (Vitest + supertest) ─────────────────�
     </ol>
   </div>
   <div data-lang="nl">
-    <div class="kicker">5a · Het <em>wat</em></div>
+    <div class="kicker"><b>Spec Kit</b><span>Constitution en grill-me</span></div>
     <h2>Eerst de regels, dan doorgezaagd worden</h2>
     <ol>
       <li><strong>Constitution</strong>: de regels waar elke volgende fase zich aan houdt. In de onze zitten <strong>twee gaten</strong>: voeg "elk endpoint heeft API-tests" toe, en één principe van jezelf</li>
@@ -803,7 +805,7 @@ tests (Vitest + supertest) ─────────────────�
 <!-- 21. Block 5a: specify + clarify -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">5a</div>
+    <div class="kicker"><b>Spec Kit</b><span>Specify and clarify</span></div>
     <h2>Specify, then let it ask what's unclear</h2>
     <ol start="3">
       <li><strong>Specify</strong>: feed it your <code>grilled.md</code>. It writes user stories and requirements. Read them as your test basis: what did it add that you never asked for?</li>
@@ -812,7 +814,7 @@ tests (Vitest + supertest) ─────────────────�
     <p class="card">Behind? <code>git checkout checkpoint/05a-spec</code></p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">5a</div>
+    <div class="kicker"><b>Spec Kit</b><span>Specify en clarify</span></div>
     <h2>Specificeer, en laat hem vragen wat onduidelijk is</h2>
     <ol start="3">
       <li><strong>Specify</strong>: geef hem je <code>grilled.md</code>. Hij schrijft user stories en eisen. Lees ze als je testbasis: wat heeft hij verzonnen waar je nooit om vroeg?</li>
@@ -825,7 +827,7 @@ tests (Vitest + supertest) ─────────────────�
 <!-- 22. Block 5b: plan, tasks, analyze -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">5b · The <em>how</em></div>
+    <div class="kicker"><b>Spec Kit</b><span>Plan, tasks and analyze</span></div>
     <h2>From <em>what</em> to <em>how</em></h2>
     <ol start="5">
       <li><strong>Plan</strong>: the tech choices. Give it the stack from the card, or it invents its own</li>
@@ -835,7 +837,7 @@ tests (Vitest + supertest) ─────────────────�
     <p class="card">Behind? <code>git checkout checkpoint/05b-tasks</code></p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">5b · Het <em>hoe</em></div>
+    <div class="kicker"><b>Spec Kit</b><span>Plan, tasks en analyze</span></div>
     <h2>Van <em>wat</em> naar <em>hoe</em></h2>
     <ol start="5">
       <li><strong>Plan</strong>: de technische keuzes. Geef hem de stack van de kaart, anders verzint hij er zelf een</li>
@@ -853,7 +855,7 @@ data in a JSON file in data/, tests with Vitest + supertest ("test": "vitest run
 <!-- 23. Block 5b: implement is a loop -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">5b · Implement</div>
+    <div class="kicker"><b>Spec Kit</b><span>Implement</span></div>
     <h2>Implement is a loop</h2>
     <ol>
       <li>Write code for the next task</li>
@@ -864,7 +866,7 @@ data in a JSON file in data/, tests with Vitest + supertest ("test": "vitest run
     <p class="muted">Stopped with tasks unchecked? Ask it to continue with the open tasks. Done means: the app works and the tests are green.</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">5b · Implement</div>
+    <div class="kicker"><b>Spec Kit</b><span>Implement</span></div>
     <h2>Implement is een loop</h2>
     <ol>
       <li>Schrijf code voor de volgende taak</li>
@@ -883,7 +885,7 @@ Don't start the server in this session.</code></pre>
 <!-- 24. Block 5b: done + plant a bug -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">5b · Done?</div>
+    <div class="kicker"><b>Spec Kit</b><span>Done? Plant a bug</span></div>
     <h2>It runs. Now prove the tests are worth something</h2>
     <div class="cols">
       <div>
@@ -907,7 +909,7 @@ Don't start the server in this session.</code></pre>
     <p class="card">Behind? <code>git checkout checkpoint/05-app</code></p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">5b · Klaar?</div>
+    <div class="kicker"><b>Spec Kit</b><span>Klaar? Stop er een bug in</span></div>
     <h2>Het draait. Bewijs nu dat de tests iets waard zijn</h2>
     <div class="cols">
       <div>
@@ -935,11 +937,11 @@ Don't start the server in this session.</code></pre>
 <!-- 25. Block 6: context (diagram after modelcontextprotocol.io, redrawn) -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">6 · MCP</div>
+    <div class="kicker"><b>MCP</b><span>What is it?</span></div>
     <h2>MCP: one protocol between AI apps and everything else</h2>
   </div>
   <div data-lang="nl">
-    <div class="kicker">6 · MCP</div>
+    <div class="kicker"><b>MCP</b><span>Wat is het?</span></div>
     <h2>MCP: één protocol tussen AI-apps en al het andere</h2>
   </div>
   <div class="mcp-map">
@@ -972,7 +974,7 @@ Don't start the server in this session.</code></pre>
 <!-- 26. Block 6: MCP vs API -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">6 · MCP or API?</div>
+    <div class="kicker"><b>MCP</b><span>MCP or API?</span></div>
     <h2>Same todos, two kinds of callers</h2>
     <table class="compact">
       <tr><th></th><th>API</th><th>MCP</th></tr>
@@ -984,7 +986,7 @@ Don't start the server in this session.</code></pre>
     <p><strong>MCP sits on top of an API, it doesn't replace it.</strong> Your tests keep testing the API.</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">6 · MCP of API?</div>
+    <div class="kicker"><b>MCP</b><span>MCP of API?</span></div>
     <h2>Dezelfde todo's, twee soorten aanroepers</h2>
     <table class="compact">
       <tr><th></th><th>API</th><th>MCP</th></tr>
@@ -1003,7 +1005,7 @@ Don't start the server in this session.</code></pre>
 <!-- 27. Block 6a: Playwright MCP -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">6a · Connect an existing MCP</div>
+    <div class="kicker"><b>MCP</b><span>Connect an existing server</span></div>
     <h2>Let Copilot test your app through the browser</h2>
     <ol>
       <li>Ask Copilot to create <code>.mcp.json</code> with Playwright MCP</li>
@@ -1012,7 +1014,7 @@ Don't start the server in this session.</code></pre>
     </ol>
   </div>
   <div data-lang="nl">
-    <div class="kicker">6a · Een bestaande MCP koppelen</div>
+    <div class="kicker"><b>MCP</b><span>Een bestaande server koppelen</span></div>
     <h2>Laat Copilot je app via de browser testen</h2>
     <ol>
       <li>Vraag Copilot om <code>.mcp.json</code> te maken met Playwright MCP</li>
@@ -1031,7 +1033,7 @@ and check that it appears in the list.</code></pre>
 <!-- 28. Block 6b: own MCP -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">6b · Build your own MCP</div>
+    <div class="kicker"><b>MCP</b><span>Build your own</span></div>
     <h2>Brief it, test it, then ask it</h2>
     <ul>
       <li>Give Copilot the brief from the card: <code>list_todos</code>, <code>add_todo</code>, <code>complete_todo</code></li>
@@ -1041,7 +1043,7 @@ and check that it appears in the list.</code></pre>
     <p>Then ask your own app, and refresh the browser:</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">6b · Je eigen MCP bouwen</div>
+    <div class="kicker"><b>MCP</b><span>Zelf bouwen</span></div>
     <h2>Briefen, testen, en dan vragen</h2>
     <ul>
       <li>Geef Copilot de briefing van de kaart: <code>list_todos</code>, <code>add_todo</code>, <code>complete_todo</code></li>
@@ -1059,23 +1061,23 @@ and check that it appears in the list.</code></pre>
 <!-- 29. Wrap-up -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker">Wrap-up</div>
+    <div class="kicker"><b>Wrap-up</b><span>Review and retro</span></div>
     <h2>Open the laptop</h2>
     <p>The cloud agent from this morning left a pull request. Review it like a colleague's: does it match the issue? Are there tests?</p>
     <ul>
       <li>One thing that surprised you</li>
-      <li>The one thing you'll watch out for (from block 3)</li>
+      <li>The one thing you'll watch out for (from Effects of AI)</li>
       <li>One thing you'll try at work on Monday</li>
     </ul>
     <p><strong>Keep distrusting. Keep testing.</strong></p>
   </div>
   <div data-lang="nl">
-    <div class="kicker">Afsluiting</div>
+    <div class="kicker"><b>Afsluiting</b><span>Review en retro</span></div>
     <h2>Laptop open</h2>
     <p>De cloud agent van vanochtend heeft een pull request klaargezet. Review hem zoals je die van een collega reviewt: klopt hij met het issue? Zijn er tests?</p>
     <ul>
       <li>Eén ding dat je verraste</li>
-      <li>Het ene ding waar je op gaat letten (uit blok 3)</li>
+      <li>Het ene ding waar je op gaat letten (uit Wat AI met ons doet)</li>
       <li>Eén ding dat je maandag op je werk gaat proberen</li>
     </ul>
     <p><strong>Blijf wantrouwen. Blijf testen.</strong></p>
