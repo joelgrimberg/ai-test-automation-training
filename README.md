@@ -6,7 +6,7 @@ All with AI, on your own laptop.
 
 **There is no starter code.** You prompt your way through the whole day, in Copilot
 Chat or the Copilot CLI, and Copilot builds everything. The prompts in `docs/` are
-the "code" of this training.
+the "code" of this training (cards in English and Dutch).
 
 The idea that runs through the whole day: **AI output is a system under test.**
 You already have the most important AI skill, which is not believing something until you've checked it.
@@ -123,8 +123,17 @@ Under the table, say how to fix each FAIL.
 | 14:55–16:20 | 6. MCP: what it is, MCP vs API, connect one, build one | Concept 15 / hands-on 70 | Playwright MCP driving *their own* app, plus their own todo MCP server |
 | 16:20–16:45 | Wrap-up: review the cloud agent's PR together, retro, Monday | — | Each person's personal next step |
 
-Each block has a page in `docs/`: [state of AI](docs/02-state-of-ai.md), [effects](docs/03-effects.md),
-[tooling](docs/04-tooling.md), [Spec Kit](docs/05-spec-kit.md) and [MCP](docs/06-mcp.md).
+Each block has a page, in English in `docs/eng/` and in Dutch in `docs/nl/`:
+
+| Block | English | Nederlands |
+|---|---|---|
+| 2. State of AI | [02-state-of-ai](docs/eng/02-state-of-ai.md) | [02-state-of-ai](docs/nl/02-state-of-ai.md) |
+| 3. Effects of AI | [03-effects](docs/eng/03-effects.md) | [03-effects](docs/nl/03-effects.md) |
+| 4. Tooling | [04-tooling](docs/eng/04-tooling.md) | [04-tooling](docs/nl/04-tooling.md) |
+| 5. Spec Kit | [05-spec-kit](docs/eng/05-spec-kit.md) | [05-spec-kit](docs/nl/05-spec-kit.md) |
+| 6. MCP | [06-mcp](docs/eng/06-mcp.md) | [06-mcp](docs/nl/06-mcp.md) |
+
+The prompts are in English on both versions: copy them as they are.
 You create `.mcp.json` yourself in block 6, by prompting.
 
 ## Fallen behind?
@@ -162,7 +171,8 @@ When you need the app, start it again with `npm start`.
 | Path | What it is |
 |---|---|
 | `AGENTS.md` | Instructions for the AI: the rules of this project |
-| `docs/` | One page per block, with the prompts, and `templates/` with the constitution (two gaps for you to fill) |
+| `docs/eng/`, `docs/nl/` | One page per block, with the prompts, in English and in Dutch |
+| `docs/templates/` | The constitution, with two gaps for you to fill (block 5a) |
 | `slides/index.html` | The presentation, in English and Dutch |
 | `.github/skills/grill-me/` | The `/grill-me` skill by Matt Pocock (block 5a). A pinned older version, MIT licensed |
 
