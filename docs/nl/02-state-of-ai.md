@@ -39,7 +39,7 @@ Een skill is een **map met één pagina instructies**, die de agent laadt als hi
 Een skill is een **herbruikbare testprocedure**: één keer schrijven, en elke keer op dezelfde manier uitvoeren.
 
 ### Bekijk er een
-In deze repo staat een skill die je in blok 5 gebruikt: `.github/skills/grill-me/SKILL.md`.
+In deze repo staat een skill die je kunt gebruiken voordat je iets nieuws bouwt: `.github/skills/grill-me/SKILL.md`.
 Daarmee interviewt de agent je over je idee, één vraag tegelijk.
 Open hem in je editor. Hoe lang is hij? Had jij hem kunnen schrijven? Vraag dan aan Copilot:
 

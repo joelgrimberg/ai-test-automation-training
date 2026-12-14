@@ -28,10 +28,8 @@ You need Windows and a **GitHub Copilot licence** with agent mode, CLI, MCP and 
 agent enabled. Your organisation's admin may have to switch these on.
 
 Install these yourself, in a terminal. Start with PowerShell 7: the Copilot CLI prefers it on
-Windows, and Spec Kit recommends it too. The
-[docs for Spec Kit v1.5.0](https://github.com/github/spec-kit/blob/v1.5.0/docs/installation.md#installing-powershell-7-or-later),
-the version we use, say: "Windows PowerShell 5.1 (`powershell.exe`) remains supported but is
-deprecated."
+Windows, and Spec Kit recommends it too. Spec Kit's PowerShell scripts need PowerShell 7 or later (see its
+[installation docs](https://github.github.io/spec-kit/installation.html#installing-powershell-7-or-later)).
 
 | ✓ | Tool | Minimum version | Install |
 |---|---|---|---|
@@ -44,7 +42,7 @@ deprecated."
 | ☐ | Copilot CLI | latest | `winget install GitHub.Copilot` |
 | ☐ | lazygit | latest | `winget install -e --id JesseDuffield.lazygit` |
 | ☐ | micro (a small editor) | latest | `winget install zyedidia.micro` |
-| ☐ | Spec Kit (`specify`) | exactly `v1.5.0` | see below |
+| ☐ | Spec Kit (`specify`) | latest | see below |
 
 **Restart VS Code completely** after installing. A new terminal isn't enough: it
 doesn't find newly installed tools.
@@ -65,10 +63,10 @@ code --install-extension GitHub.copilot-chat
 
 ### Spec Kit
 
-Install it after uv, with exactly this version:
+Install it after uv, as the [Spec Kit quickstart](https://github.github.io/spec-kit/quickstart.html) does:
 
 ```powershell
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.5.0
+uv tool install specify-cli
 ```
 
 If `specify` isn't found afterwards, run this and restart VS Code completely:
@@ -100,7 +98,7 @@ change anything, and don't create any files.
 | Copilot CLI | copilot --version | any |
 | lazygit     | lazygit --version | any |
 | micro       | micro --version   | any |
-| Spec Kit    | specify --version | EXACTLY v1.5.0. Not a minimum: newer or older is a FAIL. Ignore a leading "v" |
+| Spec Kit    | specify --version | any |
 
 Reply with one table with the columns Tool, Required, Found and PASS/FAIL. If a command
 doesn't work, that is a FAIL. Never guess a version: only report what a command printed.
@@ -116,9 +114,9 @@ Under the table, say how to fix each FAIL.
 | 10:15–10:45 | 3. The effects of AI | Discussion | Each person's "one thing I'll watch out for" |
 | 10:45–11:00 | ☕ Break | | |
 | 11:00–11:45 | 4. Where does your agent live? VS Code + Copilot, Copilot CLI, Claude CLI, tmux, rex | Demo 20 / hands-on 25 | Their own layout: agent CLI + small editor + diff |
-| 11:45–12:30 | 5a. Spec Kit: the *what*: constitution → grill-me → specify → clarify | Hands-on | `constitution.md`, `notes/grilled.md`, `spec.md` (clarified) |
+| 11:45–12:30 | 5a. Spec Kit, together, following the [quickstart](https://github.github.io/spec-kit/quickstart.html): constitution → specify → clarify | Hands-on | A new `todo-app` folder with a constitution and a clarified spec |
 | 12:30–13:15 | 🍽 Lunch | | |
-| 13:15–14:40 | 5b. Spec Kit: the *how*: plan → tasks → analyze → implement | Hands-on | Todo app running in the browser, API tests green, one planted bug caught |
+| 13:15–14:40 | 5b. Spec Kit, together: plan → checklist → tasks → analyze → implement → converge | Hands-on | Todo app (Node.js + SQLite) running in the browser, tests green |
 | 14:40–14:55 | ☕ Break | | |
 | 14:55–16:20 | 6. MCP: what it is, MCP vs API, connect one, build one | Concept 15 / hands-on 70 | Playwright MCP driving *their own* app, plus their own todo MCP server |
 | 16:20–16:45 | Wrap-up: review the cloud agent's PR together, retro, Monday | — | Each person's personal next step |
@@ -130,41 +128,20 @@ Each block has a page, in English in `docs/eng/` and in Dutch in `docs/nl/`:
 | 2. State of AI | [02-state-of-ai](docs/eng/02-state-of-ai.md) | [02-state-of-ai](docs/nl/02-state-of-ai.md) |
 | 3. Effects of AI | [03-effects](docs/eng/03-effects.md) | [03-effects](docs/nl/03-effects.md) |
 | 4. Tooling | [04-tooling](docs/eng/04-tooling.md) | [04-tooling](docs/nl/04-tooling.md) |
-| 5. Spec Kit | [05-spec-kit](docs/eng/05-spec-kit.md) | [05-spec-kit](docs/nl/05-spec-kit.md) |
 | 6. MCP | [06-mcp](docs/eng/06-mcp.md) | [06-mcp](docs/nl/06-mcp.md) |
 
 The prompts are in English on both versions: copy them as they are.
+
+For **Spec Kit** there's no card: we follow the official
+[Spec Kit quickstart](https://github.github.io/spec-kit/quickstart.html) together, step by step, and build
+our todo app (Node.js + SQLite) instead of its example app. You create it in a new folder, `todo-app`,
+**next to** this repo, not inside it.
 You create `.mcp.json` yourself in block 6, by prompting.
 
 ## Fallen behind?
 
-No problem. There's a checkpoint branch to jump to:
-
-| Branch | Where you are |
-|---|---|
-| `checkpoint/05a-spec` | The constitution, `notes/grilled.md` and the clarified spec are done |
-| `checkpoint/05b-tasks` | The plan and the task list are done |
-| `checkpoint/05-app` | The app works and its tests pass |
-| `checkpoint/06-mcp` | The MCP server is done |
-
-Do these steps **in this order**:
-
-1. **Stop the API first:** press `Ctrl+C` in the terminal where `npm start` runs. If you don't, the
-   new one can't start (port 3000 is taken) and the old code keeps answering.
-2. Delete your test data, because the app on another branch may not be able to read it.
-3. Save your own work, then switch.
-4. Install what the app needs.
-
-```powershell
-Remove-Item data\todos.json -ErrorAction SilentlyContinue
-git add -A
-git commit -m "My work so far"
-git switch checkpoint/05-app
-npm install
-```
-
-For `checkpoint/05a-spec` and `checkpoint/05b-tasks`, skip `npm install`: there's no app yet at that point.
-When you need the app, start it again with `npm start`.
+Raise your hand, or pair up with a neighbour. We do Spec Kit together, step by step, so nobody is left behind there.
+There are no checkpoint branches.
 
 ## What's in this repo
 
@@ -172,8 +149,8 @@ When you need the app, start it again with `npm start`.
 |---|---|
 | `AGENTS.md` | Instructions for the AI: the rules of this project |
 | `docs/eng/`, `docs/nl/` | One page per block, with the prompts, in English and in Dutch |
-| `docs/templates/` | The constitution, with two gaps for you to fill (block 5a) |
 | `slides/index.html` | The presentation, in English and Dutch |
-| `.github/skills/grill-me/` | The `/grill-me` skill by Matt Pocock (block 5a). A pinned older version, MIT licensed |
+| `.github/skills/grill-me/` | The `/grill-me` skill by Matt Pocock. A pinned older version, MIT licensed |
 
-Everything else (`public/`, `src/`, `tests/`, `mcp/`, `package.json` and `.mcp.json`) is made by you and Copilot.
+The todo app itself is not in this repo: you create it with Spec Kit in its own folder, `todo-app`, next to this one.
+Its code, tests, `mcp/` and `.mcp.json` are made there, by you and Copilot.

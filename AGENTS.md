@@ -3,8 +3,9 @@
 Copilot reads this file in VS Code and in the Copilot CLI. Keep it short.
 
 ## What this project is
-A small todo app for a training: a web page in `public/` and a REST API in `src/` that stores
-todos in `data/todos.json`. Later an MCP server in `mcp/` that uses the API.
+The material for a one-day training: the slides, the exercise cards (`docs/eng/`, `docs/nl/`) and
+the `grill-me` skill. The todo app (Node.js + SQLite) is not in here: participants build it with
+Spec Kit in a separate `todo-app` folder.
 
 ## Language
 Plain JavaScript with ES modules on Node. No TypeScript, no build step, no front-end framework.

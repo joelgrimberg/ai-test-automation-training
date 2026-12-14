@@ -168,6 +168,12 @@
   .info li { margin-bottom: .15rem; }
   .info p { margin: 0; }
 
+  /* Quickstart slide: the nine steps next to our own input. */
+  .qs-cols { grid-template-columns: auto 1fr; gap: 2rem; align-items: start; margin-top: .2rem; }
+  .qs-steps { font-size: .74rem; margin-bottom: 0; }
+  .qs-steps li { margin-bottom: .05rem; }
+  .qs-pre { font-size: .64rem; margin-top: 0; margin-bottom: .4rem; padding: .45rem .8rem; }
+
   /* Slide counter = count chip. */
   #counter {
     position: fixed; right: .9rem; bottom: .7rem; color: var(--muted); font-family: var(--mono); font-size: .7rem;
@@ -314,7 +320,7 @@
     <ul>
       <li>Every block has a card in <code>docs/eng/</code>, from <code>02</code> to <code>06</code></li>
       <li>Copy the prompt, give it to Copilot, then <strong>check</strong> what came back</li>
-      <li>Stuck during Spec Kit or MCP? Each card says which checkpoint branch gets you back in</li>
+      <li>Stuck? Raise your hand, or pair up with your neighbour. We do Spec Kit together, step by step</li>
     </ul>
     <p class="card">First: paste the check prompt from the <code>README</code> into the Copilot CLI</p>
   </div>
@@ -325,7 +331,7 @@
     <ul>
       <li>Bij elk blok hoort een kaart in <code>docs/nl/</code>, van <code>02</code> tot <code>06</code></li>
       <li>Kopieer de prompt, geef hem aan Copilot en <strong>controleer</strong> wat je terugkrijgt</li>
-      <li>Vastgelopen bij Spec Kit of MCP? Op elke kaart staat met welke checkpoint-branch je weer aanhaakt</li>
+      <li>Vastgelopen? Steek je hand op, of werk samen met je buur. Spec Kit doen we samen, stap voor stap</li>
     </ul>
     <p class="card">Eerst: plak de controleprompt uit de <code>README</code> in de Copilot CLI</p>
   </div>
@@ -398,7 +404,7 @@
       <li><code>AGENTS.md</code>: the house rules it reads every time</li>
       <li>A <strong>skill</strong>: one page, one job, called with <code>/name</code></li>
     </ul>
-    <p>A good skill is small. You'll use this one with Spec Kit:</p>
+    <p>A good skill is small. This one is in the repo:</p>
   </div>
   <div data-lang="nl">
     <div class="kicker"><b>Waar staat AI</b><span>De grote assistent</span></div>
@@ -408,7 +414,7 @@
       <li><code>AGENTS.md</code>: de huisregels die hij elke keer leest</li>
       <li>Een <strong>skill</strong>: één pagina, één taak, aangeroepen met <code>/name</code></li>
     </ul>
-    <p>Een goede skill is klein. Deze gebruik je bij Spec Kit:</p>
+    <p>Een goede skill is klein. Deze staat in de repo:</p>
   </div>
   <div class="shared">
 <pre><code>.github/skills/grill-me/SKILL.md
@@ -721,220 +727,50 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
   </div>
 </section>
 
-<!-- 18. Block 5: what we build -->
+<!-- 18. Spec Kit: we follow the quickstart together -->
 <section class="slide">
   <div data-lang="en">
-    <div class="kicker"><b>Spec Kit</b><span>Spec first</span></div>
-    <h2>Spec first, then the code</h2>
-    <p>"Just build me something" can't be tested: nobody wrote down what <strong>right</strong> means.</p>
-    <p>With GitHub Spec Kit you write down <em>what</em> first, then let the agent work out <em>how</em>. By the end of Spec Kit, this runs in your browser:</p>
+    <div class="kicker"><b>Spec Kit</b><span>The quickstart, together</span></div>
+    <h2>We follow the Spec Kit quickstart, step by step, together</h2>
+    <p><code>github.github.io/spec-kit/quickstart.html</code> is on the screen; everyone types along. We build <strong>our todo app</strong>, not its example. After each step: can every requirement pass or fail?</p>
   </div>
   <div data-lang="nl">
-    <div class="kicker"><b>Spec Kit</b><span>Eerst de spec</span></div>
-    <h2>Eerst de spec, dan de code</h2>
-    <p>"Bouw maar iets" is niet te testen: niemand heeft opgeschreven wat <strong>goed</strong> is.</p>
-    <p>Met GitHub Spec Kit schrijf je eerst op <em>wat</em> en laat je de agent daarna uitzoeken <em>hoe</em>. Aan het eind van Spec Kit draait dit in je browser:</p>
+    <div class="kicker"><b>Spec Kit</b><span>De quickstart, samen</span></div>
+    <h2>We volgen samen de Spec Kit-quickstart, stap voor stap</h2>
+    <p><code>github.github.io/spec-kit/quickstart.html</code> staat op het scherm; iedereen typt mee. We bouwen <strong>onze todo-app</strong>, niet het voorbeeld. Na elke stap: kan elke eis slagen of falen?</p>
   </div>
-  <div class="shared">
-<pre><code>browser ──▶ public/index.html (plain JS) ──fetch──▶ API (Express) ──▶ data/todos.json
-                         └────────── one server: http://localhost:3000 ──────────┘
-tests (Vitest + supertest) ──────────────────────▶ API</code></pre>
-  </div>
-</section>
-
-<!-- 19. Block 5: the phases -->
-<section class="slide">
-  <div data-lang="en">
-    <div class="kicker"><b>Spec Kit</b><span>The phases</span></div>
-    <h2>Seven phases, and you review each one</h2>
-    <table class="compact">
-      <tr><th></th><th>Phase</th><th>Output</th><th>Your review question</th></tr>
-      <tr><td><em>what</em></td><td><code>/speckit-constitution</code></td><td>constitution.md</td><td>Which principles are missing?</td></tr>
-      <tr><td></td><td><code>/grill-me</code></td><td>notes/grilled.md</td><td>Which question surprised you?</td></tr>
-      <tr><td></td><td><code>/speckit-specify</code></td><td>spec.md</td><td>Can every requirement pass or fail?</td></tr>
-      <tr><td></td><td><code>/speckit-clarify</code></td><td>spec.md, sharper</td><td>Where are the boundary values?</td></tr>
-      <tr><td><em>how</em></td><td><code>/speckit-plan</code></td><td>plan.md</td><td>Did it pick the stack from the card?</td></tr>
-      <tr><td></td><td><code>/speckit-tasks</code></td><td>tasks.md</td><td>A test task for every endpoint?</td></tr>
-      <tr><td></td><td><code>/speckit-analyze</code></td><td>a report</td><td>Do spec, plan and tasks agree?</td></tr>
-      <tr><td></td><td><code>/speckit-implement</code></td><td>code + tests</td><td>Green? Works in the browser?</td></tr>
-    </table>
-    <p class="card">Card: <code>docs/eng/05-spec-kit.md</code></p>
-  </div>
-  <div data-lang="nl">
-    <div class="kicker"><b>Spec Kit</b><span>De fases</span></div>
-    <h2>Zeven fases, en jij controleert elke fase</h2>
-    <table class="compact">
-      <tr><th></th><th>Fase</th><th>Resultaat</th><th>Jouw reviewvraag</th></tr>
-      <tr><td><em>wat</em></td><td><code>/speckit-constitution</code></td><td>constitution.md</td><td>Welke principes ontbreken?</td></tr>
-      <tr><td></td><td><code>/grill-me</code></td><td>notes/grilled.md</td><td>Welke vraag verraste je?</td></tr>
-      <tr><td></td><td><code>/speckit-specify</code></td><td>spec.md</td><td>Kan elke eis slagen of falen?</td></tr>
-      <tr><td></td><td><code>/speckit-clarify</code></td><td>spec.md, scherper</td><td>Waar zitten de grenswaarden?</td></tr>
-      <tr><td><em>hoe</em></td><td><code>/speckit-plan</code></td><td>plan.md</td><td>Koos hij de stack van de kaart?</td></tr>
-      <tr><td></td><td><code>/speckit-tasks</code></td><td>tasks.md</td><td>Een testtaak voor elk endpoint?</td></tr>
-      <tr><td></td><td><code>/speckit-analyze</code></td><td>een rapport</td><td>Kloppen spec, plan en taken met elkaar?</td></tr>
-      <tr><td></td><td><code>/speckit-implement</code></td><td>code + tests</td><td>Groen? Werkt het in de browser?</td></tr>
-    </table>
-    <p class="card">Kaart: <code>docs/nl/05-spec-kit.md</code></p>
-  </div>
-</section>
-
-<!-- 20. Block 5a: constitution + grill-me -->
-<section class="slide">
-  <div data-lang="en">
-    <div class="kicker"><b>Spec Kit</b><span>Constitution and grill-me</span></div>
-    <h2>Rules first, then get grilled</h2>
-    <ol>
-      <li><strong>Constitution</strong>: the rules every later phase must follow. Ours has <strong>two gaps</strong>: add "every endpoint has API tests", and one principle of your own</li>
-      <li><strong>Grill-me</strong>: the agent interviews you about the todo app, one question at a time. 10 minutes. Every question is a bug you'd otherwise find in production</li>
-    </ol>
-  </div>
-  <div data-lang="nl">
-    <div class="kicker"><b>Spec Kit</b><span>Constitution en grill-me</span></div>
-    <h2>Eerst de regels, dan doorgezaagd worden</h2>
-    <ol>
-      <li><strong>Constitution</strong>: de regels waar elke volgende fase zich aan houdt. In de onze zitten <strong>twee gaten</strong>: voeg "elk endpoint heeft API-tests" toe, en één principe van jezelf</li>
-      <li><strong>Grill-me</strong>: de agent interviewt je over de todo-app, één vraag tegelijk. 10 minuten. Elke vraag is een bug die je anders in productie vindt</li>
-    </ol>
-  </div>
-  <div class="shared">
-<pre><code>/speckit-constitution
-/grill-me I want to build a todo app with a small web page and an API</code></pre>
-  </div>
-</section>
-
-<!-- 21. Block 5a: specify + clarify -->
-<section class="slide">
-  <div data-lang="en">
-    <div class="kicker"><b>Spec Kit</b><span>Specify and clarify</span></div>
-    <h2>Specify, then let it ask what's unclear</h2>
-    <ol start="3">
-      <li><strong>Specify</strong>: feed it your <code>grilled.md</code>. It writes user stories and requirements. Read them as your test basis: what did it add that you never asked for?</li>
-      <li><strong>Clarify</strong>: the agent lists what's still vague and asks you. Testers shine here. If it asks nothing, ask yourself: where are the boundary values?</li>
-    </ol>
-    <p class="card">Behind? <code>git checkout checkpoint/05a-spec</code></p>
-  </div>
-  <div data-lang="nl">
-    <div class="kicker"><b>Spec Kit</b><span>Specify en clarify</span></div>
-    <h2>Specificeer, en laat hem vragen wat onduidelijk is</h2>
-    <ol start="3">
-      <li><strong>Specify</strong>: geef hem je <code>grilled.md</code>. Hij schrijft user stories en eisen. Lees ze als je testbasis: wat heeft hij verzonnen waar je nooit om vroeg?</li>
-      <li><strong>Clarify</strong>: de agent somt op wat nog vaag is en vraagt het jou. Hier blinken testers uit. Vraagt hij niets? Vraag jezelf dan: waar zitten de grenswaarden?</li>
-    </ol>
-    <p class="card">Achter? <code>git checkout checkpoint/05a-spec</code></p>
-  </div>
-</section>
-
-<!-- 22. Block 5b: plan, tasks, analyze -->
-<section class="slide">
-  <div data-lang="en">
-    <div class="kicker"><b>Spec Kit</b><span>Plan, tasks and analyze</span></div>
-    <h2>From <em>what</em> to <em>how</em></h2>
-    <ol start="5">
-      <li><strong>Plan</strong>: the tech choices. Give it the stack from the card, or it invents its own</li>
-      <li><strong>Tasks</strong>: a numbered task list. Aim for about 15–20 tasks, with tests in them</li>
-      <li><strong>Analyze</strong>: the agent checks spec, plan and tasks against each other. Fix the reds <strong>before</strong> you build</li>
-    </ol>
-    <p class="card">Behind? <code>git checkout checkpoint/05b-tasks</code></p>
-  </div>
-  <div data-lang="nl">
-    <div class="kicker"><b>Spec Kit</b><span>Plan, tasks en analyze</span></div>
-    <h2>Van <em>wat</em> naar <em>hoe</em></h2>
-    <ol start="5">
-      <li><strong>Plan</strong>: de technische keuzes. Geef hem de stack van de kaart, anders verzint hij er zelf een</li>
-      <li><strong>Tasks</strong>: een genummerde takenlijst. Mik op zo'n 15–20 taken, met tests erin</li>
-      <li><strong>Analyze</strong>: de agent legt spec, plan en taken naast elkaar. Los het rode op <strong>voordat</strong> je bouwt</li>
-    </ol>
-    <p class="card">Achter? <code>git checkout checkpoint/05b-tasks</code></p>
-  </div>
-  <div class="shared">
-<pre><code>/speckit-plan Node 22, Express, plain HTML + JS in public/ (no framework, no build step),
-data in a JSON file in data/, tests with Vitest + supertest ("test": "vitest run")</code></pre>
-  </div>
-</section>
-
-<!-- 23. Block 5b: implement is a loop -->
-<section class="slide">
-  <div data-lang="en">
-    <div class="kicker"><b>Spec Kit</b><span>Implement</span></div>
-    <h2>Implement is a loop</h2>
-    <ol>
-      <li>Write code for the next task</li>
-      <li>Run the tests. Red? Read the failure and fix <strong>one</strong> cause</li>
-      <li>Green? Next task</li>
-    </ol>
-    <p>A loop is only as good as its stop condition, and its tests. Keep the diff in view and read each command before you approve it.</p>
-    <p class="muted">Stopped with tasks unchecked? Ask it to continue with the open tasks. Done means: the app works and the tests are green.</p>
-  </div>
-  <div data-lang="nl">
-    <div class="kicker"><b>Spec Kit</b><span>Implement</span></div>
-    <h2>Implement is een loop</h2>
-    <ol>
-      <li>Schrijf code voor de volgende taak</li>
-      <li>Draai de tests. Rood? Lees de fout en los <strong>één</strong> oorzaak op</li>
-      <li>Groen? Volgende taak</li>
-    </ol>
-    <p>Een loop is maar zo goed als zijn stopconditie, en zijn tests. Houd de diff in beeld en lees elk commando voordat je het goedkeurt.</p>
-    <p class="muted">Gestopt met taken die nog open staan? Vraag hem verder te gaan met de open taken. Klaar betekent: de app werkt en de tests zijn groen.</p>
-  </div>
-  <div class="shared">
-<pre><code>/speckit-implement When you're done, run "npm test" and show me the result.
-Don't start the server in this session.</code></pre>
-  </div>
-</section>
-
-<!-- 24. Block 5b: done + plant a bug -->
-<section class="slide">
-  <div data-lang="en">
-    <div class="kicker"><b>Spec Kit</b><span>Done? Plant a bug</span></div>
-    <h2>It runs. Now prove the tests are worth something</h2>
-    <div class="cols">
-      <div>
-        <p><strong>Done looks like</strong></p>
-        <ul>
-          <li><code>npm start</code>, open <code>localhost:3000</code></li>
-          <li>Add, complete and delete a todo in the browser</li>
-          <li><code>npm test</code> is green</li>
-        </ul>
-      </div>
-      <div>
-        <p><strong>Plant a bug</strong> (last 15 min)</p>
-        <ol>
-          <li>Commit your working code</li>
-          <li>Break something in <code>src/</code> by hand</li>
-          <li>Run the tests. Does one fail?</li>
-          <li>No? You found a hole in your tests</li>
-        </ol>
-      </div>
+  <div class="cols qs-cols">
+    <div>
+      <ol class="qs-steps">
+        <li><code>/speckit-constitution</code></li>
+        <li><code>/speckit-specify</code></li>
+        <li><code>/speckit-clarify</code></li>
+        <li><code>/speckit-plan</code></li>
+        <li><code>/speckit-checklist</code></li>
+        <li><code>/speckit-tasks</code></li>
+        <li><code>/speckit-analyze</code></li>
+        <li><code>/speckit-implement</code></li>
+        <li><code>/speckit-converge</code></li>
+      </ol>
     </div>
-    <p class="card">Behind? <code>git checkout checkpoint/05-app</code></p>
-  </div>
-  <div data-lang="nl">
-    <div class="kicker"><b>Spec Kit</b><span>Klaar? Stop er een bug in</span></div>
-    <h2>Het draait. Bewijs nu dat de tests iets waard zijn</h2>
-    <div class="cols">
-      <div>
-        <p><strong>Klaar ziet eruit als</strong></p>
-        <ul>
-          <li><code>npm start</code>, open <code>localhost:3000</code></li>
-          <li>Voeg in de browser een todo toe, vink hem af en verwijder hem</li>
-          <li><code>npm test</code> is groen</li>
-        </ul>
-      </div>
-      <div>
-        <p><strong>Stop er een bug in</strong> (laatste 15 min)</p>
-        <ol>
-          <li>Commit je werkende code</li>
-          <li>Maak met de hand iets stuk in <code>src/</code></li>
-          <li>Draai de tests. Faalt er een?</li>
-          <li>Nee? Dan heb je een gat in je tests gevonden</li>
-        </ol>
-      </div>
+    <div>
+<pre class="qs-pre"><code># <span data-lang="en">next to this repo, not inside it</span><span data-lang="nl">naast deze repo, niet erin</span>
+uv tool install specify-cli
+specify init todo-app --integration copilot --script ps
+cd todo-app; git init</code></pre>
+<pre class="qs-pre"><code>/speckit-specify A todo app: a small web page and a REST API
+on /todos to list (all, open or done), add, complete and
+delete todos.
+
+/speckit-plan Node.js with Express, SQLite, a plain HTML +
+JavaScript page served by the same server on port 3000,
+tests with Vitest ("test": "vitest run"), and "npm start"
+starts the app.</code></pre>
     </div>
-    <p class="card">Achter? <code>git checkout checkpoint/05-app</code></p>
   </div>
 </section>
 
-<!-- 25. Block 6: context (diagram after modelcontextprotocol.io, redrawn) -->
+<!-- 19. Block 6: context (diagram after modelcontextprotocol.io, redrawn) -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>MCP</b><span>What is it?</span></div>
@@ -971,7 +807,7 @@ Don't start the server in this session.</code></pre>
   </p>
 </section>
 
-<!-- 26. Block 6: MCP vs API -->
+<!-- 20. Block 6: MCP vs API -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>MCP</b><span>MCP or API?</span></div>
@@ -1002,7 +838,7 @@ Don't start the server in this session.</code></pre>
   </div>
 </section>
 
-<!-- 27. Block 6a: Playwright MCP -->
+<!-- 21. Block 6a: Playwright MCP -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>MCP</b><span>Connect an existing server</span></div>
@@ -1030,7 +866,7 @@ and check that it appears in the list.</code></pre>
   <div data-lang="nl"><p>Een agent die een browser bestuurt: dat is testautomatisering met een nieuw soort bestuurder. <strong>Kijk wat hij aanklikt.</strong></p></div>
 </section>
 
-<!-- 28. Block 6b: own MCP -->
+<!-- 22. Block 6b: own MCP -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>MCP</b><span>Build your own</span></div>
@@ -1058,7 +894,7 @@ and check that it appears in the list.</code></pre>
   <p class="card"><span data-lang="en">Card: <code>docs/eng/06-mcp.md</code></span><span data-lang="nl">Kaart: <code>docs/nl/06-mcp.md</code></span></p>
 </section>
 
-<!-- 29. Wrap-up -->
+<!-- 23. Wrap-up -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>Wrap-up</b><span>Review and retro</span></div>

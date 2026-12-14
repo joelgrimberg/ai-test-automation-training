@@ -39,7 +39,7 @@ A skill is a **folder with one page of instructions**, which the agent loads whe
 A skill is a **reusable test procedure**: write it once, run it the same way every time.
 
 ### Look at one
-This repo has a skill that you will use in block 5: `.github/skills/grill-me/SKILL.md`.
+This repo has a skill you can use before you build anything new: `.github/skills/grill-me/SKILL.md`.
 It makes the agent interview you about your idea, one question at a time.
 Open it in your editor. How long is it? Could you have written it? Then ask Copilot:
 

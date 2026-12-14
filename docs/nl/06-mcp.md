@@ -32,7 +32,7 @@ je bestaande API genoeg is.
 ### Deel 6a: een bestaande MCP-server koppelen (20 min)
 
 ### 1. Start je app (terminal, 2 min)
-Gebruik de app uit blok 5. In de repomap:
+Werk dit hele blok in je map `todo-app`: dat is de app die je met Spec Kit bouwde. Start hem daar:
 
 ```powershell
 npm start
@@ -42,16 +42,7 @@ npm start
 
 **Controle:** `http://localhost:3000` laat je todo-pagina zien. (Bereikt `localhost` je server? Controleren bij de proefrun.)
 
-Geen werkende app? Neem de afgemaakte uit blok 5. **Stop eerst de API** (`Ctrl+C`), en dan:
-
-```powershell
-Remove-Item data\todos.json -ErrorAction SilentlyContinue
-git add -A
-git commit -m "My work so far"
-git switch checkpoint/05-app
-npm install
-npm start
-```
+Geen werkende app? Werk samen met een buur bij wie de app wel draait, en doe dit blok samen op diens laptop.
 
 ### 2. Maak `.mcp.json` met de Playwright-server (Copilot, 8 min)
 Copilot vindt MCP-servers in een bestand `.mcp.json` in de root van de repo. Je maakt het door te prompten.
@@ -126,6 +117,7 @@ Context:
 - GET /todos?status=open|done lists todos filtered by status; without status it lists all.
 - POST /todos with {"title": "..."} creates a todo (201). An empty title gives 400.
 - PATCH /todos/{id} with {"done": true} completes a todo. Unknown id gives 404.
+- If the app in this folder uses other paths or fields, read src/ and use those instead.
 - Plain JavaScript with ES modules on Node. No TypeScript, no build step.
 - Use the official MCP TypeScript SDK, version 2: the package @modelcontextprotocol/server,
   with the stdio transport. Check its README before writing code, and don't mix in the old v1
@@ -220,20 +212,7 @@ git commit -m "Add todo MCP server"
 - Je hebt de duidelijke melding gezien die je krijgt als de API uitstaat.
 
 ## Als je vastloopt
-Doe dit in deze volgorde:
-
-1. Stop de API: druk op `Ctrl+C` in de terminal waar hij draait. Doe je dat niet, dan kan de nieuwe niet starten:
-   poort 3000 is al bezet, en de oude code blijft antwoorden.
-2. Daarna:
-
-```powershell
-Remove-Item data\todos.json -ErrorAction SilentlyContinue
-git add -A
-git commit -m "My work so far"
-git switch checkpoint/06-mcp
-npm install
-npm start
-```
+Steek je hand op, of werk samen met een buur bij wie de app en de MCP-server wel werken. Er zijn geen checkpoint-branches: we helpen elkaar.
 
 ## Extra uitdaging
 Gebruik de andere client. Deed je de opdrachten in Copilot Chat, open dan de Copilot CLI in dezelfde map (of
