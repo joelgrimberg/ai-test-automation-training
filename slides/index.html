@@ -108,6 +108,9 @@
     height: 72vh; max-width: 45vw; border: 1px solid var(--line); border-radius: .45rem; background: #000;
   }
 
+  /* A full-height photo, centred under the header. */
+  .photo { display: block; margin: 0 auto; height: 74vh; max-width: 100%; object-fit: contain; border: 1px solid var(--line); border-radius: .45rem; }
+
   /* MCP map: apps | links | MCP | links | tools. The core spans the three rows. */
   .mcp-map {
     display: grid; grid-template-columns: 1fr 3.5rem 1fr 3.5rem 1fr; grid-template-rows: auto repeat(3, minmax(3.2rem, auto));
@@ -646,7 +649,15 @@ Interview me relentlessly ... Ask the questions one at a time.</code></pre>
   </div>
 </section>
 
-<!-- 16. Block 4: layout exercise -->
+<!-- 16. Block 4: the setup behind the demo -->
+<section class="slide">
+  <div data-lang="en"><div class="kicker"><b>Tooling</b><span>The setup behind the demo</span></div></div>
+  <div data-lang="nl"><div class="kicker"><b>Tooling</b><span>De setup achter de demo</span></div></div>
+  <!-- media/ is local only (.gitignore): without the file the photo hides itself. -->
+  <img class="photo" src="media/rack.png" alt="" onerror="this.remove()">
+</section>
+
+<!-- 17. Block 4: layout exercise -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>Tooling</b><span>Exercise: your layout</span></div>
@@ -695,7 +706,7 @@ Interview me relentlessly ... Ask the questions one at a time.</code></pre>
   </div>
 </section>
 
-<!-- 17. Skills exercise (after Tooling, before Spec Kit) -->
+<!-- 18. Skills exercise (after Tooling, before Spec Kit) -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>Skills</b><span>Exercise (10 min)</span></div>
@@ -729,7 +740,7 @@ with: title, steps to reproduce, expected result, actual result. Keep it under 2
   </div>
 </section>
 
-<!-- 18. Spec Kit: we follow the quickstart together -->
+<!-- 19. Spec Kit: we follow the quickstart together -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>Spec Kit</b><span>The quickstart, together</span></div>
@@ -772,7 +783,7 @@ starts the app.</code></pre>
   </div>
 </section>
 
-<!-- 19. Block 6: context (diagram after modelcontextprotocol.io, redrawn) -->
+<!-- 20. Block 6: context (diagram after modelcontextprotocol.io, redrawn) -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>MCP</b><span>What is it?</span></div>
@@ -809,7 +820,7 @@ starts the app.</code></pre>
   </p>
 </section>
 
-<!-- 20. Block 6: MCP vs API -->
+<!-- 21. Block 6: MCP vs API -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>MCP</b><span>MCP or API?</span></div>
@@ -840,7 +851,7 @@ starts the app.</code></pre>
   </div>
 </section>
 
-<!-- 21. Block 6a: Playwright MCP -->
+<!-- 22. Block 6a: Playwright MCP -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>MCP</b><span>Connect an existing server</span></div>
@@ -868,7 +879,7 @@ and check that it appears in the list.</code></pre>
   <div data-lang="nl"><p>Een agent die een browser bestuurt: dat is testautomatisering met een nieuw soort bestuurder. <strong>Kijk wat hij aanklikt.</strong></p></div>
 </section>
 
-<!-- 22. Block 6b: own MCP -->
+<!-- 23. Block 6b: own MCP -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>MCP</b><span>Build your own</span></div>
@@ -896,7 +907,7 @@ and check that it appears in the list.</code></pre>
   <p class="card"><span data-lang="en">Card: <code>docs/eng/06-mcp.md</code></span><span data-lang="nl">Kaart: <code>docs/nl/06-mcp.md</code></span></p>
 </section>
 
-<!-- 23. Wrap-up -->
+<!-- 24. Wrap-up -->
 <section class="slide">
   <div data-lang="en">
     <div class="kicker"><b>Wrap-up</b><span>Review and retro</span></div>
