@@ -1,4 +1,4 @@
-# From manual tester to AI-assisted test automator
+# Working with AI agents
 
 A one-day, hands-on training. You build a small todo app that runs in the browser, with an API
 and tests, spec-first with GitHub Spec Kit. Then you build an MCP server so Copilot can use your app.
